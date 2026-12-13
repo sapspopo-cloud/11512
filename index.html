@@ -194,6 +194,13 @@
   .sheet .row .big-btn{flex:1;min-width:180px;padding:13px 18px;font-size:16px;}
   .teaser{margin:16px 0 0;font-size:13px;color:var(--muted);line-height:1.7;border-top:1px dashed rgba(255,255,255,.18);padding-top:12px;}
   .teaser b{color:var(--gold2);}
+  #certBox{margin:0 0 14px;background:rgba(242,181,68,.08);border:1.5px dashed rgba(242,181,68,.55);
+    border-radius:14px;padding:12px 14px;text-align:left;}
+  #certBox label{display:block;font-size:13px;font-weight:900;color:var(--gold2);margin-bottom:7px;letter-spacing:.04em;}
+  #certName{width:100%;box-sizing:border-box;background:rgba(8,12,20,.55);border:1.5px solid rgba(255,255,255,.3);
+    border-radius:10px;color:#fff;font-family:inherit;font-size:17px;font-weight:700;padding:11px 13px;outline:none;}
+  #certName:focus{border-color:var(--gold);}
+  #certName::placeholder{color:var(--muted);font-weight:500;}
 
   /* ---------- Touch controls ---------- */
   #joystick{position:fixed;left:18px;bottom:calc(20px + var(--safe-bottom));width:118px;height:118px;border-radius:50%;
@@ -233,6 +240,9 @@
   #qteBtns{display:flex;gap:10px;}
   .qte-btn{flex:1;background:rgba(255,255,255,.07);border:2.5px solid rgba(255,255,255,.35);color:var(--paper);
     border-radius:16px;padding:12px 4px 10px;font-weight:900;line-height:1.25;}
+  .qte-icon{display:block;margin:0 auto 3px;line-height:0;color:#ffe9b8;}
+  .qte-icon svg{width:46px;height:35px;}
+  .qte-btn.done .qte-icon{color:#8fe8dc;}
   .qte-btn .zh{font-size:clamp(21px,6vw,28px);display:block;}
   .qte-btn .en{font-size:12.5px;color:var(--muted);letter-spacing:.06em;display:block;margin-top:2px;}
   .qte-btn .key{display:inline-block;margin-top:6px;background:rgba(255,255,255,.16);border-radius:6px;
@@ -403,12 +413,12 @@
 
 <section id="qte" class="hidden" aria-label="地震保命三步驟">
   <h3>保命三步驟：依序按下！</h3>
-  <p id="qteHint">地牛翻身了！先<b>趴下</b>，不要亂跑！</p>
+  <p id="qteHint">地牛翻身了！先<b>趴下</b>：降低重心、雙腳跪在桌邊地上，不要亂跑！</p>
   <div id="qteBarWrap"><div id="qteBar"></div></div>
   <div id="qteBtns">
-    <button class="qte-btn" data-qte="0"><span class="zh">趴下</span><span class="en">DROP</span><span class="key">鍵盤 D</span></button>
-    <button class="qte-btn" data-qte="1"><span class="zh">掩護</span><span class="en">COVER</span><span class="key">鍵盤 C</span></button>
-    <button class="qte-btn" data-qte="2"><span class="zh">穩住</span><span class="en">HOLD ON</span><span class="key">鍵盤 H</span></button>
+    <button class="qte-btn" data-qte="0"><span class="qte-icon" aria-hidden="true"><svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M27 11 H45 M29.5 11 V31 M42.5 11 V31"/><circle cx="15" cy="8.5" r="3.6" fill="currentColor" stroke="none"/><path d="M14 12.5 L10 20 M10 20 L14.5 26.5 M14.5 26.5 H7.5 M10 20 L6.5 27 M13 14.5 L18.5 22.5"/></svg></span><span class="zh">趴下</span><span class="en">DROP</span><span class="key">鍵盤 D</span></button>
+    <button class="qte-btn" data-qte="1"><span class="qte-icon" aria-hidden="true"><svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8 H44 M11 8 V31 M41 8 V31"/><circle cx="31" cy="17" r="3.6" fill="currentColor" stroke="none"/><path d="M28 19.5 L19 23.5 M19 23.5 L23 29.5 M23 29.5 H14 M27 20.5 L30 13.5 M27 21.5 L32 28.5"/></svg></span><span class="zh">掩護</span><span class="en">COVER</span><span class="key">鍵盤 C</span></button>
+    <button class="qte-btn" data-qte="2"><span class="qte-icon" aria-hidden="true"><svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8 H44 M11 8 V31 M41 8 V31"/><circle cx="27" cy="17" r="3.6" fill="currentColor" stroke="none"/><path d="M24 19.5 L16 23.5 M16 23.5 L20 29.5 M20 29.5 H12 M23 20.5 L26 13.5 M24 21.5 L40 24.5"/></svg></span><span class="zh">穩住</span><span class="en">HOLD ON</span><span class="key">鍵盤 H</span></button>
   </div>
 </section>
 
@@ -529,8 +539,13 @@
       <h3>關鍵防災技能</h3>
       <ul id="skillList"></ul>
     </div>
+    <div id="certBox" class="hidden">
+      <label for="certName">證書上的名字</label>
+      <input id="certName" type="text" maxlength="16" placeholder="防災小英雄" autocomplete="off">
+    </div>
     <div class="row">
       <button class="big-btn hidden" id="nextLevelBtn">進入第二關：地牛翻身與地下長城</button>
+      <button class="big-btn hidden" id="certBtn">下載通關證書</button>
       <button class="big-btn" id="downloadBtn">下載避難包圖卡</button>
       <button class="big-btn" id="againBtn">再玩一次</button>
     </div>
@@ -807,22 +822,22 @@ var I18N_DICT = {
 "巡守員，腳下的大地……有點不對勁。記住牆上海報的": "Ranger, the ground under our feet... feels wrong. Remember the ",
 "地牛翻身了！先": "The earth is shaking! First, ",
 "趴下（Drop）": "DROP",
-"，不要亂跑！": " — don't run around!",
+"：降低重心、雙腳跪在桌邊地上，不要亂跑！": ": get low and kneel on the floor beside the table. Don't run around!",
 "阿嬤跟上來了！快": "Grandma is following! Quickly, ",
 "掩護（Cover）": "COVER",
-"：躲進八仙桌下、護住頭頸！": ": get under the sturdy table and protect your head and neck!",
+"：鑽入桌子底下，一隻手放在頭上護住頭頸！": ": crawl under the table and put one hand on your head to protect your head and neck!",
 "小宇別衝出門！最後": "Xiaoyu, don't rush out the door! Finally, ",
 "穩住（Hold on）": "HOLD ON",
-"：緊握桌腳，等震動停！": ": hold on to the table leg and wait for the shaking to stop!",
+"：在桌下用另一隻手捉住桌腳，等震動停！": ": under the table, grab the table leg with your other hand and wait for the shaking to stop!",
 "地震速報！強震來襲！": "Earthquake Alert! Strong quake!",
 "國家級警報：金門地區發生強震，請立即趴下、掩護、穩住！": "National alert: a strong earthquake has struck the Kinmen area. Drop, Cover, and Hold On immediately!",
 "小宇衝到門口了——震動中亂跑很危險！": "Xiaoyu ran to the door — running around during shaking is very dangerous!",
 "「阿嬤不要管櫃子！跟我": "“Grandma, forget the cabinet! ",
-"，到桌子這邊來！」": " with me, over here by the table!”",
-"「小宇震動沒停不能跑出門！屋瓦會掉下來——快進桌下": "“Xiaoyu, you can't run outside while it's still shaking! Roof tiles will fall — get under the table and ",
-"頭部！」": " your head!”",
+"——降低重心，雙腳跪在桌邊地上！」": " with me — get low and kneel on the floor beside the table!”",
+"「小宇震動沒停不能跑出門！屋瓦會掉下來——快鑽進桌下，一手放頭上": "“Xiaoyu, you can't run outside while it's still shaking! Roof tiles will fall — crawl under the table, put one hand on your head and ",
+"！」": "!”",
 "「大家": "“Everyone, ",
-"！緊握桌腳，保護頭頸，等震動過去！」": "! Hold the table legs, protect your head and neck, and wait for the shaking to pass!”",
+"！一手護頭、另一手捉住桌腳，等震動過去！」": "! One hand on your head, the other grabbing the table leg, until the shaking passes!”",
 "來不及了，震動更強了！冷靜，重新依序：": "Too slow — the shaking is getting stronger! Stay calm and start again in order: ",
 "趴下 → 掩護 → 穩住": "DROP → COVER → HOLD ON",
 "不要慌！保命三步驟再來一次": "Don't panic! Do Drop, Cover, Hold On once more.",
@@ -833,13 +848,17 @@ var I18N_DICT = {
 "我剛剛差點衝出去，幸好你拉住我。外面屋瓦真的掉了一地！": "I almost ran outside just now. Luckily you held me back — roof tiles really did fall all over the ground!",
 "記住：地震時": "Remember: during an earthquake, ",
 "趴下、掩護、穩住": "Drop, Cover, Hold On",
-"，遠離玻璃和會倒的家具，震動停了再移動。": ", stay away from glass and furniture that could topple, and only move after the shaking stops.",
+"跪進桌下、": " kneel under the table, ",
+"一手護頭、": " one hand on your head, ",
+"另一手捉桌腳，震動停了再移動。": " the other grabbing the table leg, and only move after the shaking stops.",
 "黃金保命法則": "The Golden Life-Saving Rule",
 "強震發生時切勿驚慌衝出屋外——掉落的": "When a strong earthquake strikes, never panic and rush outside — falling ",
 "屋瓦、磚牆、招牌": "roof tiles, brick walls, and signs",
 "最傷人。立刻": " hurt the most people. Immediately ",
 "趴下（Drop）、掩護（Cover）、穩住（Hold on）": "Drop, Cover, and Hold On",
-"，躲在堅固桌下保護頭頸部，緊握桌腳直到震動停止。": ", shelter under a sturdy table to protect your head and neck, and hold the table leg until the shaking stops.",
+"：降低重心、雙腳跪在桌邊地上；": ": get low and kneel on the floor beside a sturdy table; ",
+"：鑽入桌下，一隻手放在頭上護住頭頸；": ": crawl under the table with one hand on your head to protect your head and neck; ",
+"：在桌下用另一隻手捉住桌腳，直到震動停止。": ": under the table, grab the table leg with your other hand until the shaking stops.",
 "警報：餘震與海嘯警戒": "Alert: Aftershock and Tsunami Warning",
 "強震後可能有強烈餘震，請前往地下民防坑道避難！": "Strong aftershocks may follow. Please go to the underground civil-defense tunnel to shelter!",
 "巡守員！強震引發警報，隨時可能有": "Ranger! The strong quake has triggered an alert — a ",
@@ -1131,12 +1150,12 @@ var I18N_DICT = {
 "・已點亮": " · lit up",
 "緊急避難包整備：3 天維生、輕便免加熱": "Emergency kit: 3 days of survival, light, no cooking needed",
 "防颱整備：清排水溝、米字膠帶、收盆栽，停電用手電筒不用明火": "Typhoon readiness: clear drains, crisscross tape, bring in pots, flashlight not open flame during blackouts",
-"強震保命：趴下、掩護、穩住，遠離玻璃與傾倒家具": "Earthquake safety: Drop, Cover, Hold On, away from glass and toppling furniture",
+"強震保命：趴下跪在桌邊、掩護鑽入桌下一手護頭、穩住另一手捉桌腳": "Earthquake safety: Drop and kneel beside the table, Cover under it with one hand on your head, Hold On to the table leg with the other hand",
 "救援與撤離：哨子三短音、槓桿原理、空曠路線與綠色指標": "Rescue and evacuation: three whistle blasts, lever principle, open routes and green signs",
 "災後巡檢：查裂縫、關瓦斯、巡倒清刷、通報斷枝與垂落電線": "Post-disaster inspection: check cracks, turn off gas, Inspect-Empty-Clean-Scrub, report branches and fallen lines",
 "下載 9:16 避難包圖卡": "Download the 9:16 Emergency-Kit Card",
 "全關卡完成！": "All levels complete! ",
-"下載你的專屬避難包圖卡，回家和家人一起檢視真正的避難包——記得": "Download your personal emergency-kit card, go home, and check your real kit with your family — remember to ",
+"下載通關證書與專屬避難包圖卡，回家和家人一起檢視真正的避難包——記得": "Download your completion certificate and personal emergency-kit card, go home, and check your real kit with your family — remember to ",
 "每半年檢查一次": "check every six months",
 "電池、水與藥品效期。": " the batteries, water, and medicine expiry dates.",
 /* ---- controls / HUD / guide ---- */
@@ -1251,6 +1270,19 @@ var I18N_DICT = {
 "移動：搖桿／WASD　・　互動：按鈕／E　・　視角：拖曳畫面": "Move: joystick / WASD · Interact: button / E · Camera: drag the screen",
 "災後巡檢": "Safety Inspection",
 "金門防災避難包圖卡.png": "kinmen-emergency-kit-card.png",
+/* ---- completion certificate ---- */
+"下載通關證書": "Download Certificate",
+"證書上的名字": "Name on the certificate",
+"防災小英雄": "Disaster-Prevention Hero",
+"通關證書": "Certificate of Completion",
+"茲證明": "This certifies that",
+"完成《風獅爺的緊急召集令：金門防災大冒險》全關卡": "has completed every level of The Wind Lion God's Emergency Call: Kinmen Disaster Adventure",
+"榮獲「金門金牌防災巡守員」稱號": "and is awarded the title “Kinmen Golden Disaster-Prevention Ranger”",
+"村莊安全分數：": "Village safety score: ",
+"完成日期：": "Date completed: ",
+"通關證書已下載，恭喜你，金門金牌防災巡守員！": "Your certificate has downloaded. Congratulations, Kinmen Golden Disaster-Prevention Ranger!",
+"金門防災通關證書.png": "kinmen-disaster-certificate.png",
+"防災": "Safety",
 /* ---- dynamic fragments (also covered by patterns) ---- */
 " 分 ": " min ",
 " 秒": " sec",
@@ -2000,46 +2032,65 @@ var smallCape=null; /* added on easter-egg completion */
 /* ---- People ---- */
 function makePerson(o){
   var g=new THREE.Group();
-  var legL=new THREE.Group(), legR=new THREE.Group();
-  legL.position.set(-0.17,0.78,0); legR.position.set(0.17,0.78,0); g.add(legL,legR);
-  cyl(0.13,0.11,0.72,o.pants,0,-0.36,0,legL,8); cyl(0.13,0.11,0.72,o.pants,0,-0.36,0,legR,8);
-  box(0.24,0.13,0.36,o.shoes,0,-0.74,0.06,legL); box(0.24,0.13,0.36,o.shoes,0,-0.74,0.06,legR);
-  var torso=cyl(0.34,0.46,0.95,o.top,0,1.28,0,g,12); torso.scale.z=0.82;
-  var armL=new THREE.Group(), armR=new THREE.Group();
-  armL.position.set(-0.44,1.66,0); armR.position.set(0.44,1.66,0); g.add(armL,armR);
-  cyl(0.11,0.1,0.68,o.top,0,-0.3,0,armL,8); cyl(0.11,0.1,0.68,o.top,0,-0.3,0,armR,8);
-  ball(0.11,o.skin,0,-0.68,0,armL); ball(0.11,o.skin,0,-0.68,0,armR);
-  ball(0.36,o.skin,0,2.08,0,g,0.95,1.02,0.95);
-  ball(0.055,0x2a2e33,-0.13,2.14,0.32,g); ball(0.055,0x2a2e33,0.13,2.14,0.32,g);
-  ball(0.09,0xe89a8a,-0.24,2.0,0.28,g,1,0.7,0.5); ball(0.09,0xe89a8a,0.24,2.0,0.28,g,1,0.7,0.5);
+  /* legs with knee joints, so the earthquake pose can kneel properly:
+     thigh from the hip, shin folded back flat on the floor */
+  function makeLeg(side){
+    var leg=new THREE.Group(); leg.position.set(0.17*side,0.78,0); g.add(leg);
+    cyl(0.14,0.12,0.42,o.pants,0,-0.19,0,leg,8);
+    var shin=new THREE.Group(); shin.position.set(0,-0.4,0); leg.add(shin);
+    ball(0.125,o.pants,0,0,0,shin);
+    cyl(0.115,0.1,0.38,o.pants,0,-0.17,0,shin,8);
+    var shoe=box(0.24,0.13,0.36,o.shoes,0,-0.345,0.07,shin);
+    return {leg:leg,shin:shin,shoe:shoe};
+  }
+  var legL=makeLeg(-1), legR=makeLeg(1);
+  /* upper body pivots at hip height so it can lower and lean forward
+     for Drop / Cover / Hold On without squashing the model */
+  var body=new THREE.Group(); body.position.set(0,0.78,0); g.add(body);
+  var torso=cyl(0.34,0.46,0.95,o.top,0,0.5,0,body,12); torso.scale.z=0.82;
+  function makeArm(side){
+    var arm=new THREE.Group(); arm.position.set(0.44*side,0.88,0); body.add(arm);
+    cyl(0.11,0.1,0.38,o.top,0,-0.16,0,arm,8);
+    var fore=new THREE.Group(); fore.position.set(0,-0.34,0); arm.add(fore);
+    ball(0.1,o.top,0,0,0,fore);
+    cyl(0.1,0.09,0.34,o.top,0,-0.15,0,fore,8);
+    ball(0.11,o.skin,0,-0.34,0,fore);
+    return {arm:arm,fore:fore};
+  }
+  var armL=makeArm(-1), armR=makeArm(1);
+  ball(0.36,o.skin,0,1.3,0,body,0.95,1.02,0.95);
+  ball(0.055,0x2a2e33,-0.13,1.36,0.32,body); ball(0.055,0x2a2e33,0.13,1.36,0.32,body);
+  ball(0.09,0xe89a8a,-0.24,1.22,0.28,body,1,0.7,0.5); ball(0.09,0xe89a8a,0.24,1.22,0.28,body,1,0.7,0.5);
   if(o.cap){
-    var cap=ball(0.39,o.cap,0,2.24,-0.03,g,1,0.72,1);
-    var brim=cyl(0.3,0.34,0.06,o.cap,0,2.26,0.36,g,12); brim.scale.z=1.25;
+    var cap=ball(0.39,o.cap,0,1.46,-0.03,body,1,0.72,1);
+    var brim=cyl(0.3,0.34,0.06,o.cap,0,1.48,0.36,body,12); brim.scale.z=1.25;
   }
   if(o.bun){
-    ball(0.38,0xd8d8dc,0,2.2,-0.08,g,1,0.8,1);
-    ball(0.17,0xc9c9cf,0,2.48,-0.18,g);
+    ball(0.38,0xd8d8dc,0,1.42,-0.08,body,1,0.8,1);
+    ball(0.17,0xc9c9cf,0,1.7,-0.18,body);
     var glasses=new THREE.Mesh(new THREE.TorusGeometry(0.13,0.02,6,16),mat(0x444a52,0.4));
-    glasses.position.set(-0.14,2.14,0.34); g.add(glasses);
-    var glasses2=glasses.clone(); glasses2.position.x=0.14; g.add(glasses2);
+    glasses.position.set(-0.14,1.36,0.34); body.add(glasses);
+    var glasses2=glasses.clone(); glasses2.position.x=0.14; body.add(glasses2);
   }
   if(o.backpack){
-    box(0.56,0.72,0.34,o.backpack,0,1.36,-0.42,g);
-    box(0.44,0.3,0.1,0xf2b544,0,1.5,-0.62,g);
-    box(0.5,0.1,0.36,0x8f2f28,0,1.76,-0.42,g);
+    box(0.56,0.72,0.34,o.backpack,0,0.58,-0.42,body);
+    box(0.44,0.3,0.1,0xf2b544,0,0.72,-0.62,body);
+    box(0.5,0.1,0.36,0x8f2f28,0,0.98,-0.42,body);
   }
   if(o.cane){
     var cane=cyl(0.035,0.035,1.25,0x7a5230,0.55,0.62,0.18,g,7); cane.rotation.z=0.12;
   }
-  g.userData={legL:legL,legR:legR,armL:armL,armR:armR};
+  g.userData={body:body,legL:legL.leg,legR:legR.leg,shinL:legL.shin,shinR:legR.shin,
+    shoeL:legL.shoe,shoeR:legR.shoe,armL:armL.arm,armR:armR.arm,foreL:armL.fore,foreR:armR.fore,
+    poseActive:false,poseStep:-1};
   scene.add(g);
   return g;
 }
 var player=makePerson({top:0x1f8a9e,pants:0x2e4a6b,shoes:0xf2b544,skin:0xf2c49b,cap:0xf2b544,backpack:0xc23b31});
-player.position.set(0,0,9.5); player.rotation.y=Math.PI;
+player.position.set(0,0,9.5); player.rotation.y=Math.PI; player.userData.baseScale=1;
 var grandma=makePerson({top:0x7a4a7e,pants:0x4a3a52,shoes:0x5a4a42,skin:0xeec39e,bun:true,cane:true});
 grandma.position.set(-11.6,0,4); grandma.rotation.y=Math.PI/2+0.25;
-grandma.scale.setScalar(0.92);
+grandma.scale.setScalar(0.92); grandma.userData.baseScale=0.92;
 
 /* flashlight beam (hidden until blackout solved) */
 var flashSpot=new THREE.SpotLight(0xffe6b0,0,26,0.62,0.45,1.1);
@@ -2139,9 +2190,9 @@ function makeMarker(x,z,color){
 /* ================= Level 2 world: activity center, route, tunnel ================= */
 var CENTER={x:-80,z:0}, TUNNEL={x:90,z:0};
 var xiaoyu=makePerson({top:0xe8762e,pants:0x3a6b4a,shoes:0xf4ead8,skin:0xf2c49b,cap:0x2e7ab8});
-xiaoyu.scale.setScalar(0.82); xiaoyu.visible=false;
+xiaoyu.scale.setScalar(0.82); xiaoyu.visible=false; xiaoyu.userData.baseScale=0.82;
 var wangbo=makePerson({top:0x6b7a4a,pants:0x5a4a3a,shoes:0x3c3430,skin:0xe8b98e,bun:true,cane:true});
-wangbo.visible=false;
+wangbo.visible=false; wangbo.userData.baseScale=1;
 var followers=[]; /* {person,phase} */
 var centerProps={}, tunnelProps={}, routeProps={};
 
@@ -2172,17 +2223,18 @@ function freezeStatic(group,except){
   sign.position.set(0,4.35,-6.7); g.add(sign);
   /* windows on back wall */
   [-6.5,6.5].forEach(function(x){ windowUnit(g,x,3.1,-6.68,0,1.7,1.9,0xa8c8dc); });
-  /* 八仙桌 sturdy table (the shelter) */
+  /* sturdy long table (the earthquake shelter): tall enough to kneel
+     under, with a front leg within reach of each of the three people */
   var table=new THREE.Group(); table.position.set(0,0,-0.6); g.add(table);
-  box(3.4,0.28,2.2,0x7a4a26,0,1.42,0,table,0.8);
-  box(3.0,0.18,1.8,0x8a5a30,0,1.2,0,table,0.8);
-  [[-1.45,-0.85],[1.45,-0.85],[-1.45,0.85],[1.45,0.85]].forEach(function(p){
-    box(0.3,1.3,0.3,0x5f3a1e,p[0],0.65,p[1],table,0.85);
+  box(4.2,0.3,2.6,0x7a4a26,0,1.9,0,table,0.8);
+  box(3.7,0.18,2.1,0x8a5a30,0,1.66,0,table,0.8);
+  [[-1.55,-0.98],[0,-0.98],[1.55,-0.98],[-1.55,0.98],[0,0.98],[1.55,0.98]].forEach(function(p){
+    box(0.32,1.66,0.32,0x5f3a1e,p[0],0.83,p[1],table,0.85);
   });
-  cyl(0.32,0.38,0.5,0x2ec4b6,-0.9,1.82,0.2,table,12);   /* water jug on table */
-  box(0.7,0.16,0.5,0xc23b31,0.8,1.64,-0.3,table);       /* first-aid box */
+  cyl(0.32,0.38,0.5,0x2ec4b6,-0.9,2.3,0.2,table,12);   /* water jug on table */
+  box(0.7,0.16,0.5,0xc23b31,0.8,2.13,-0.3,table);       /* first-aid box */
   centerProps.table=table;
-  addCollider(CENTER.x,CENTER.z-0.6,1.85,1.25);
+  addCollider(CENTER.x,CENTER.z-0.6,2.2,1.45);
   /* chairs */
   [[-2.6,1.6,0.4],[2.7,1.4,-0.5],[-3.4,-2.4,1.2],[3.6,-2.8,-1.1]].forEach(function(c){
     var ch=new THREE.Group(); ch.position.set(c[0],0,c[1]); ch.rotation.y=c[2]; g.add(ch);
@@ -2261,6 +2313,9 @@ function freezeStatic(group,except){
   var lampLight=new THREE.PointLight(0xffd9a0,20,20,1.7);
   lampLight.position.set(CENTER.x,3.4,CENTER.z-0.6); scene.add(lampLight);
   centerProps.lampPivot=lampPivot; centerProps.lampLight=lampLight;
+  var shelterLight=new THREE.PointLight(0xffd9a0,0,9,1.6);
+  shelterLight.position.set(CENTER.x,1.25,CENTER.z+1.9); scene.add(shelterLight);
+  centerProps.shelterLight=shelterLight;
   /* dust motes for the quake */
   var DUST_N=260,dustPos=new Float32Array(DUST_N*3);
   for(var di=0;di<DUST_N;di++){
@@ -3386,6 +3441,7 @@ function settlement(){
   $('finalSafety').textContent=safety+'%';
   state.cardSafety=safety; state.cardBadge=badge;
   $('nextLevelBtn').classList.remove('hidden');
+  $('certBox').classList.add('hidden'); $('certBtn').classList.add('hidden');
   $('nextLevelBtn').textContent='進入第二關：地牛翻身與地下長城';
   $('finalExtras').classList.add('hidden');
   $('teaserText').innerHTML='下一關：<b>第二關「地牛翻身與地下長城」</b>——颱風剛過，強震又來！保命三步驟、救援王伯伯，再帶大家撤進民防坑道。';
@@ -3487,6 +3543,75 @@ $('downloadBtn').addEventListener('click',function(){
 });
 
 
+/* ---- completion certificate download ---- */
+$('certBtn').addEventListener('click',function(){
+  AudioSys.init(); AudioSys.click();
+  var name=($('certName').value||'').trim()||'防災小英雄';
+  var safety=(state.cardSafety==null?finalSafetyScore():state.cardSafety);
+  var now=new Date();
+  var dateStr=now.getFullYear()+'/'+(now.getMonth()+1)+'/'+now.getDate();
+  var c=document.createElement('canvas'); c.width=1200; c.height=850;
+  var g=c.getContext('2d');
+  var grad=g.createLinearGradient(0,0,0,850);
+  grad.addColorStop(0,'#fbf3dd'); grad.addColorStop(1,'#f3e3bd');
+  g.fillStyle=grad; g.fillRect(0,0,1200,850);
+  g.strokeStyle='#b91c1c'; g.lineWidth=7; g.strokeRect(26,26,1148,798);
+  g.strokeStyle='#c07f1a'; g.lineWidth=2.5; g.strokeRect(44,44,1112,762);
+  [[44,44],[1156,44],[44,806],[1156,806]].forEach(function(pt){
+    g.save(); g.translate(pt[0],pt[1]); g.rotate(Math.PI/4);
+    g.fillStyle='#c07f1a'; g.fillRect(-11,-11,22,22); g.restore();
+  });
+  g.textAlign='center';
+  g.fillStyle='#8a5a30'; g.font='700 30px "Noto Sans TC",sans-serif';
+  g.fillText('風獅爺的緊急召集令',600,118);
+  g.fillStyle='#7f1d1d'; g.font='900 96px "Noto Serif TC",serif';
+  g.fillText('通關證書',600,228);
+  g.fillStyle='#5a4632'; g.font='500 30px "Noto Sans TC",sans-serif';
+  g.fillText('茲證明',600,308);
+  g.fillStyle='#2a1a05'; g.font='900 78px "Noto Serif TC",serif';
+  g.fillText(name,600,398);
+  g.strokeStyle='#c07f1a'; g.lineWidth=3;
+  g.beginPath(); g.moveTo(360,428); g.lineTo(840,428); g.stroke();
+  g.fillStyle='#3d2c1c'; g.font='500 33px "Noto Sans TC",sans-serif';
+  g.fillText('完成《風獅爺的緊急召集令：金門防災大冒險》全關卡',600,492);
+  g.fillStyle='#7f1d1d'; g.font='900 38px "Noto Serif TC",serif';
+  g.fillText('榮獲「金門金牌防災巡守員」稱號',600,556);
+  g.fillStyle='#3d2c1c'; g.font='700 36px "Noto Sans TC",sans-serif';
+  g.fillText('村莊安全分數：'+safety+'%',600,632);
+  g.font='500 31px "Noto Sans TC",sans-serif';
+  g.fillText('完成日期：'+dateStr,600,690);
+  g.fillStyle='#5a4632'; g.font='700 29px "Noto Sans TC",sans-serif';
+  g.fillText('製作人：薛奕龍',600,772);
+  /* medal + seal */
+  g.beginPath(); g.arc(150,150,58,0,Math.PI*2);
+  g.fillStyle='#f2b544'; g.fill();
+  g.lineWidth=4; g.strokeStyle='#c07f1a'; g.stroke();
+  g.beginPath(); g.arc(150,150,45,0,Math.PI*2);
+  g.setLineDash([6,6]); g.lineWidth=2.5; g.stroke(); g.setLineDash([]);
+  g.fillStyle='#7a4d08'; g.font='900 52px "Noto Serif TC",serif';
+  g.fillText('獅',150,169);
+  g.save(); g.translate(1015,688); g.rotate(-0.1);
+  g.beginPath(); g.arc(0,0,76,0,Math.PI*2);
+  g.fillStyle='rgba(185,28,28,0.88)'; g.fill();
+  g.lineWidth=3; g.strokeStyle='rgba(255,243,220,0.85)';
+  g.beginPath(); g.arc(0,0,64,0,Math.PI*2); g.stroke();
+  g.fillStyle='#fff3dc'; g.font='900 44px "Noto Serif TC",serif';
+  g.fillText('獅',0,4);
+  g.font='700 24px "Noto Sans TC",sans-serif';
+  g.fillText('防災',0,42);
+  g.restore();
+  if(c.toBlob){
+    c.toBlob(function(blob){
+      var a=document.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download='金門防災通關證書.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+      toast('通關證書已下載，恭喜你，金門金牌防災巡守員！');
+    },'image/png');
+  }
+});
+
 /* ================= Level 2 flow: earthquake & civil-defense tunnel ================= */
 function setTasks(order,title){
 TASK_ORDER=order.slice();
@@ -3499,36 +3624,126 @@ function movePerson(p,x,z,dur,done){
 var sx=p.position.x,sz=p.position.z;
 var token=(p.userData.moveToken||0)+1;
 p.userData.moveToken=token;
+var fromPose=p.userData.poseActive?poseChannels(p):null;
 facePerson(p,x,z);
 addTween(dur,function(k){
 if(p.userData.moveToken!==token)return;
 p.position.x=sx+(x-sx)*k; p.position.z=sz+(z-sz)*k;
+if(fromPose)applyPose(p,lerpPose(fromPose,POSE_STAND,Math.min(1,k*1.6)));
 var sw=Math.sin(k*Math.PI*7)*0.6*(1-k*0.4);
 p.userData.legL.rotation.x=sw; p.userData.legR.rotation.x=-sw;
 p.userData.armL.rotation.x=-sw*0.7; p.userData.armR.rotation.x=sw*0.7;
 },function(){
 if(p.userData.moveToken!==token)return;
+if(fromPose){ applyPose(p,POSE_STAND); p.userData.poseActive=false; p.userData.poseStep=-1; }
 p.userData.legL.rotation.x=0;p.userData.legR.rotation.x=0;
 p.userData.armL.rotation.x=0;p.userData.armR.rotation.x=0;
 if(done)done();
 });
 }
 function baseScale(p){ return p.userData.baseScale||1;}
-function crouch(p,on){
-var b=baseScale(p), from=p.scale.y, to=b*(on?0.7:1);
-addTween(0.45,function(k){ p.scale.y=from+(to-from)*k;},null);
+/* ---- Drop / Cover / Hold On poses (official pictogram sequence) ----
+   趴下 Drop:  get low, both knees on the floor beside the table.
+   掩護 Cover: crawl under the table, one hand on top of the head.
+   穩住 Hold:  stay under the table, other hand gripping a table leg.
+   A pose is a set of joint channels tweened together. */
+var POSE_STAND={bodyY:0.78,bodyZ:0,bodyX:0,hipX:0.17,hipY:0.78,hipZ:0,legX:0,shinX:0,shoeX:0,scaleF:1,
+armLX:0,armLZ:0,foreLX:0,foreLZ:0,armRX:0,armRZ:0,foreRX:0,foreRZ:0};
+var POSE_KNEEL={bodyY:0.42,bodyZ:-0.1,bodyX:0.52,hipX:0.22,hipY:0.5,hipZ:-0.02,legX:-0.62,shinX:2.19,shoeX:-1.25,scaleF:0.82,
+armLX:-0.55,armLZ:-0.18,foreLX:-0.15,foreLZ:0,armRX:-0.55,armRZ:0.18,foreRX:-0.15,foreRZ:0};
+function poseChannels(p){
+var u=p.userData;
+return {bodyY:u.body.position.y,bodyZ:u.body.position.z,bodyX:u.body.rotation.x,
+hipX:Math.abs(u.legL.position.x),hipY:u.legL.position.y,hipZ:u.legL.position.z,legX:u.legL.rotation.x,
+shinX:u.shinL.rotation.x,shoeX:u.shoeL.rotation.x,scaleF:p.scale.x/baseScale(p),
+armLX:u.armL.rotation.x,armLZ:u.armL.rotation.z,foreLX:u.foreL.rotation.x,foreLZ:u.foreL.rotation.z,
+armRX:u.armR.rotation.x,armRZ:u.armR.rotation.z,foreRX:u.foreR.rotation.x,foreRZ:u.foreR.rotation.z};
 }
-function armsCover(p){
-p.userData.armL.rotation.x=-2.7; p.userData.armL.rotation.z=0.55;
-p.userData.armR.rotation.x=-2.7; p.userData.armR.rotation.z=-0.55;
+function applyPose(p,c){
+var u=p.userData;
+u.body.position.set(0,c.bodyY,c.bodyZ); u.body.rotation.x=c.bodyX;
+u.legL.position.set(-c.hipX,c.hipY,c.hipZ); u.legR.position.set(c.hipX,c.hipY,c.hipZ);
+u.legL.rotation.x=c.legX; u.legR.rotation.x=c.legX;
+u.shinL.rotation.x=c.shinX; u.shinR.rotation.x=c.shinX;
+u.shoeL.rotation.x=c.shoeX; u.shoeR.rotation.x=c.shoeX;
+u.armL.rotation.x=c.armLX; u.armL.rotation.z=c.armLZ;
+u.foreL.rotation.x=c.foreLX; u.foreL.rotation.z=c.foreLZ;
+u.armR.rotation.x=c.armRX; u.armR.rotation.z=c.armRZ;
+u.foreR.rotation.x=c.foreRX; u.foreR.rotation.z=c.foreRZ;
+var sc=baseScale(p)*c.scaleF; p.scale.set(sc,sc,sc);
 }
-function armsHold(p){
-p.userData.armL.rotation.x=-1.15; p.userData.armL.rotation.z=0.25;
-p.userData.armR.rotation.x=-1.15; p.userData.armR.rotation.z=-0.25;
+function lerpPose(a,b,k){
+var out={};
+for(var key in b)out[key]=a[key]+(b[key]-a[key])*k;
+return out;
+}
+function tweenPose(p,target,dur,done){
+var from=poseChannels(p), to={};
+for(var key in from)to[key]=(key in target)?target[key]:from[key];
+var token=(p.userData.poseToken||0)+1;
+p.userData.poseToken=token;
+p.userData.poseTarget=to;
+if(dur<=0){ applyPose(p,to); if(done)done(); return; }
+addTween(dur,function(k){
+if(p.userData.poseToken!==token)return;
+applyPose(p,lerpPose(from,to,k*k*(3-2*k)));
+},function(){
+if(p.userData.poseToken!==token)return;
+applyPose(p,to);
+if(done)done();
+});
+}
+/* one hand flat on top of the head (Cover) */
+function coverChannels(side){
+var c={};
+if(side==='R'){ c.armRX=-0.3; c.armRZ=2.55; c.foreRX=-0.35; c.foreRZ=1.45; }
+else{ c.armLX=-0.3; c.armLZ=-2.55; c.foreLX=-0.35; c.foreLZ=-1.45; }
+return c;
+}
+/* aim the other arm so the hand lands on the table leg (Hold On) */
+function grabChannels(p,side,spot,basePose){
+var saved=poseChannels(p), savedPos=p.position.clone(), savedRy=p.rotation.y;
+p.position.set(spot.x,0,spot.z); p.rotation.y=spot.ry;
+applyPose(p,basePose);
+p.updateMatrixWorld(true);
+var u=p.userData, arm=(side==='R')?u.armR:u.armL;
+var shoulder=new THREE.Vector3(); arm.getWorldPosition(shoulder);
+var target=new THREE.Vector3(spot.leg[0],spot.leg[1],spot.leg[2]);
+var dir=target.sub(shoulder).normalize();
+var bodyQuat=new THREE.Quaternion(); u.body.getWorldQuaternion(bodyQuat);
+dir.applyQuaternion(bodyQuat.invert());
+p.position.copy(savedPos); p.rotation.y=savedRy;
+applyPose(p,saved);
+var c={}, ax=Math.atan2(-dir.z,-dir.y), az=Math.asin(Math.max(-1,Math.min(1,dir.x)));
+if(side==='R'){ c.armRX=ax; c.armRZ=az; c.foreRX=-0.08; c.foreRZ=0; }
+else{ c.armLX=ax; c.armLZ=az; c.foreLX=-0.08; c.foreLZ=0; }
+return c;
+}
+function mergePose(){
+var out={}, i, key;
+for(i=0;i<arguments.length;i++)for(key in arguments[i])out[key]=arguments[i][key];
+return out;
+}
+/* step 0 kneel beside table, 1 under table + hand on head, 2 + grab leg */
+function poseStep(p,step,spot,dur){
+var target=mergePose(POSE_KNEEL);
+if(step>=1)target=mergePose(target,coverChannels(spot.cover));
+if(step>=2){
+var grabSide=(spot.cover==='R')?'L':'R';
+target=mergePose(target,grabChannels(p,grabSide,spot,target));
+}
+p.userData.poseActive=true; p.userData.poseStep=step;
+tweenPose(p,target,dur==null?0.55:dur,null);
+}
+function poseStand(p,dur){
+tweenPose(p,POSE_STAND,dur==null?0.55:dur,function(){
+p.userData.poseActive=false; p.userData.poseStep=-1;
+});
 }
 function armsReset(p){
-p.userData.armL.rotation.x=0;p.userData.armL.rotation.z=0;
-p.userData.armR.rotation.x=0;p.userData.armR.rotation.z=0;
+var u=p.userData;
+u.armL.rotation.x=0;u.armL.rotation.z=0;u.foreL.rotation.x=0;u.foreL.rotation.z=0;
+u.armR.rotation.x=0;u.armR.rotation.z=0;u.foreR.rotation.x=0;u.foreR.rotation.z=0;
 }
 function showBanner(title,text,pulse){
 $('alertTitle').textContent=title; $('alertText').textContent=text;
@@ -3617,7 +3832,7 @@ camera.position.set(
 player.position.x+Math.sin(camYaw)*Math.cos(camPitch)*dist,
 1.7+Math.sin(camPitch)*dist,
 player.position.z+Math.cos(camYaw)*Math.cos(camPitch)*dist);
-camera.lookAt(player.position.x,1.9,player.position.z);
+camera.lookAt(player.position.x,state.camLookY==null?1.9:state.camLookY,player.position.z);
 }
 function startLevel2(){
 state.level=2; state.l2.stage='intro'; state.l2.startTime=performance.now();
@@ -3631,8 +3846,9 @@ AudioSys.init(); AudioSys.setStorm(0.04);
 player.userData.baseScale=1; grandma.userData.baseScale=0.92;
 xiaoyu.userData.baseScale=0.82; wangbo.userData.baseScale=1;
 [player,grandma,xiaoyu,wangbo].forEach(function(p){
-p.scale.set(baseScale(p),baseScale(p),baseScale(p)); armsReset(p);
+applyPose(p,POSE_STAND); p.userData.poseActive=false; p.userData.poseStep=-1;
 });
+state.camLookY=1.9;
 setEnvironment('center');
 player.position.set(CENTER.x-3.2,0,CENTER.z+2.9); player.rotation.y=Math.PI;
 grandma.position.set(CENTER.x-5.7,0,CENTER.z-3.3); grandma.rotation.y=-0.7;
@@ -3661,21 +3877,43 @@ showDialogue([
 }
 
 var QTE_HINTS=[
-'地牛翻身了！先<b>趴下（Drop）</b>，不要亂跑！',
-'阿嬤跟上來了！快<b>掩護（Cover）</b>：躲進八仙桌下、護住頭頸！',
-'小宇別衝出門！最後<b>穩住（Hold on）</b>：緊握桌腳，等震動停！'
+'地牛翻身了！先<b>趴下（Drop）</b>：降低重心、雙腳跪在桌邊地上，不要亂跑！',
+'阿嬤跟上來了！快<b>掩護（Cover）</b>：鑽入桌子底下，一隻手放在頭上護住頭頸！',
+'小宇別衝出門！最後<b>穩住（Hold on）</b>：在桌下用另一隻手捉住桌腳，等震動停！'
 ];
+/* each person kneels beside the table, slides under it, then grips the
+   front table leg nearest them with the hand that is not on their head */
+var QTE_SPOTS={
+grandma:{x:CENTER.x-1.02,dropZ:CENTER.z+1.18,z:CENTER.z-0.18,ry:-0.06,cover:'R',leg:[CENTER.x-1.55,0.68,CENTER.z+0.52]},
+player:{x:CENTER.x+0.35,dropZ:CENTER.z+1.18,z:CENTER.z-0.18,ry:0.06,cover:'R',leg:[CENTER.x,0.68,CENTER.z+0.52]},
+xiaoyu:{x:CENTER.x+1.22,dropZ:CENTER.z+1.18,z:CENTER.z-0.18,ry:0.06,cover:'L',leg:[CENTER.x+1.55,0.68,CENTER.z+0.52]}
+};
+function slideUnder(p,spot,dur){
+var sx=p.position.x,sz=p.position.z,sry=p.rotation.y;
+var token=(p.userData.moveToken||0)+1;
+p.userData.moveToken=token;
+addTween(dur,function(k){
+if(p.userData.moveToken!==token)return;
+var e=k*k*(3-2*k);
+p.position.x=sx+(spot.x-sx)*e;
+p.position.z=sz+(spot.z-sz)*e;
+p.rotation.y=sry+(spot.ry-sry)*e;
+},null);
+}
 function quakeSequence(){
 state.l2.stage='quake'; state.phase='busy'; state.autoWalk=null;
 showBanner('地震速報！強震來襲！','國家級警報：金門地區發生強震，請立即趴下、掩護、穩住！',true);
 AudioSys.alarm(); AudioSys.rumble(true);
 state.quaking=true; shake=0.55;
+camYaw=0.3; camPitch=0.16; camDist=9.6; state.camLookY=0.95;
+if(centerProps.shelterLight)centerProps.shelterLight.intensity=16;
 addTween(1.2,function(k){ centerProps.dust.material.opacity=k*0.55;},null);
 /* panic: grandma reaches for cabinet, xiaoyu runs for the door */
 grandma.userData.armR.rotation.x=-1.5;
 movePerson(xiaoyu,CENTER.x+6.8,CENTER.z+5.6,2.6,function(){
 if(state.phase==='qte'&&state.l2.qteStep<2){
-crouch(xiaoyu,true);
+xiaoyu.rotation.y=0.4;
+poseStep(xiaoyu,1,QTE_SPOTS.xiaoyu);
 toast('小宇衝到門口了——震動中亂跑很危險！',2400);
 }
 });
@@ -3713,24 +3951,38 @@ AudioSys.tone(620+i*160,0.25,'triangle',0.12);
 btn.classList.remove('next'); btn.classList.add('done');
 state.l2.guideLock=true;
 var step=state.l2.qteStep;
+var lockMs=1700;
 if(step===0){
-$('qteHint').innerHTML='「阿嬤不要管櫃子！跟我<b>趴下</b>，到桌子這邊來！」';
-movePerson(player,CENTER.x-0.95,CENTER.z+0.75,0.85,function(){
-facePerson(player,CENTER.x,CENTER.z-0.6); crouch(player,true);
+/* Drop: hurry to the table and kneel down beside it, knees on the floor */
+lockMs=2150;
+$('qteHint').innerHTML='「阿嬤不要管櫃子！跟我<b>趴下</b>——降低重心，雙腳跪在桌邊地上！」';
+movePerson(player,QTE_SPOTS.player.x,QTE_SPOTS.player.dropZ,0.9,function(){
+player.rotation.y=QTE_SPOTS.player.ry; poseStep(player,0,QTE_SPOTS.player);
 });
-movePerson(grandma,CENTER.x-2.55,CENTER.z-0.55,1.25,function(){
-facePerson(grandma,CENTER.x,CENTER.z-0.6); crouch(grandma,true);
+movePerson(grandma,QTE_SPOTS.grandma.x,QTE_SPOTS.grandma.dropZ,1.35,function(){
+grandma.rotation.y=QTE_SPOTS.grandma.ry; poseStep(grandma,0,QTE_SPOTS.grandma);
 });
 }else if(step===1){
-$('qteHint').innerHTML='「小宇震動沒停不能跑出門！屋瓦會掉下來——快進桌下<b>掩護</b>頭部！」';
-crouch(xiaoyu,false);
-movePerson(xiaoyu,CENTER.x+2.55,CENTER.z-0.45,1.05,function(){
-facePerson(xiaoyu,CENTER.x,CENTER.z-0.6); crouch(xiaoyu,true); armsCover(xiaoyu);
+/* Cover: slide under the table, one hand on top of the head */
+lockMs=2650;
+$('qteHint').innerHTML='「小宇震動沒停不能跑出門！屋瓦會掉下來——快鑽進桌下，一手放頭上<b>掩護</b>！」';
+setTimeout(function(){
+slideUnder(player,QTE_SPOTS.player,0.95); poseStep(player,1,QTE_SPOTS.player,0.7);
+slideUnder(grandma,QTE_SPOTS.grandma,0.95); poseStep(grandma,1,QTE_SPOTS.grandma,0.7);
+},200);
+movePerson(xiaoyu,QTE_SPOTS.xiaoyu.x,QTE_SPOTS.xiaoyu.dropZ,1.15,function(){
+xiaoyu.rotation.y=QTE_SPOTS.xiaoyu.ry; poseStep(xiaoyu,0,QTE_SPOTS.xiaoyu,0.45);
+setTimeout(function(){
+if(state.phase!=='qte')return;
+slideUnder(xiaoyu,QTE_SPOTS.xiaoyu,0.9); poseStep(xiaoyu,1,QTE_SPOTS.xiaoyu,0.65);
+},520);
 });
-setTimeout(function(){ armsCover(player); armsCover(grandma);},350);
 }else{
-$('qteHint').innerHTML='「大家<b>穩住</b>！緊握桌腳，保護頭頸，等震動過去！」';
-armsHold(player); armsHold(grandma); armsHold(xiaoyu);
+/* Hold On: keep the hand on the head, grip the table leg with the other */
+$('qteHint').innerHTML='「大家<b>穩住</b>！一手護頭、另一手捉住桌腳，等震動過去！」';
+poseStep(player,2,QTE_SPOTS.player,0.6);
+poseStep(grandma,2,QTE_SPOTS.grandma,0.6);
+poseStep(xiaoyu,2,QTE_SPOTS.xiaoyu,0.6);
 shake=0.85;
 }
 setTimeout(function(){
@@ -3741,13 +3993,17 @@ $('qteHint').innerHTML=QTE_HINTS[state.l2.qteStep];
 document.querySelectorAll('.qte-btn').forEach(function(b,j){
 b.classList.toggle('next',j===state.l2.qteStep);
 });
-},1250);
+},lockMs);
 }
 function qteTimeout(){
 state.l2.qteAttempts++;
 AudioSys.bad(); shake=0.7;
 state.l2.qteStep=0; state.l2.qteTime=8; state.l2.guideLock=false;
-[player,grandma,xiaoyu].forEach(function(p){ crouch(p,false); armsReset(p);});
+movePerson(player,CENTER.x-3.2,CENTER.z+2.9,0.9,null);
+movePerson(grandma,CENTER.x-5.7,CENTER.z-3.3,1.1,null);
+movePerson(xiaoyu,CENTER.x+6.8,CENTER.z+5.6,1.1,function(){
+xiaoyu.rotation.y=0.4; poseStep(xiaoyu,1,QTE_SPOTS.xiaoyu);
+});
 resetQteButtons();
 $('qteHint').innerHTML='來不及了，震動更強了！冷靜，重新依序：<b>趴下 → 掩護 → 穩住</b>！';
 toast('不要慌！保命三步驟再來一次',2600);
@@ -3775,16 +4031,17 @@ setTimeout(function(){
 state.quaking=false; AudioSys.rumble(false); hideBanner();
 addTween(2,function(k){ centerProps.dust.material.opacity=0.55*(1-k)+0.08;},null);
 $('qte').classList.add('hidden');
-[player,grandma,xiaoyu].forEach(function(p){ crouch(p,false); armsReset(p);});
+camYaw=0; camPitch=0.4; camDist=10.5; state.camLookY=1.9;
+if(centerProps.shelterLight)centerProps.shelterLight.intensity=0;
 movePerson(player,CENTER.x-1.6,CENTER.z+2.2,0.9,null);
 movePerson(grandma,CENTER.x-3.4,CENTER.z+0.6,1.1,null);
 movePerson(xiaoyu,CENTER.x+2.2,CENTER.z+1.8,0.9,null);
 showDialogue([
 {who:'陳阿嬤',text:'哎唷……好險躲在桌子下，不然玻璃櫃倒下來就糟了。'},
 {who:'小宇',text:'我剛剛差點衝出去，幸好你拉住我。外面屋瓦真的掉了一地！'},
-{who:'小小巡守員',text:'記住：地震時<b>趴下、掩護、穩住</b>，遠離玻璃和會倒的家具，震動停了再移動。'}
+{who:'小小巡守員',text:'記住：地震時<b>趴下</b>跪進桌下、<b>掩護</b>一手護頭、<b>穩住</b>另一手捉桌腳，震動停了再移動。'}
 ],function(){
-showCard('黃金保命法則','強震發生時切勿驚慌衝出屋外——掉落的<b>屋瓦、磚牆、招牌</b>最傷人。立刻<b>趴下（Drop）、掩護（Cover）、穩住（Hold on）</b>，躲在堅固桌下保護頭頸部，緊握桌腳直到震動停止。',
+showCard('黃金保命法則','強震發生時切勿驚慌衝出屋外——掉落的<b>屋瓦、磚牆、招牌</b>最傷人。立刻<b>趴下（Drop）</b>：降低重心、雙腳跪在桌邊地上；<b>掩護（Cover）</b>：鑽入桌下，一隻手放在頭上護住頭頸；<b>穩住（Hold on）</b>：在桌下用另一隻手捉住桌腳，直到震動停止。',
 function(){ rescueIntro();});
 });
 },3400);
@@ -4154,6 +4411,7 @@ $('recapList').innerHTML=recap.map(function(r){
 return '<li class="'+(r[0]?'':'miss')+'">'+(r[0]?r[1]:r[2])+'</li>';
 }).join('');
 $('nextLevelBtn').classList.remove('hidden');
+$('certBox').classList.add('hidden'); $('certBtn').classList.add('hidden');
 $('nextLevelBtn').textContent='進入第三關：災後重建與守護者榮耀';
 $('finalExtras').classList.add('hidden');
 $('teaserText').innerHTML='下一關：<b>第三關「災後重建與守護者榮耀」</b>——警報解除，走出坑道巡檢瓦斯、積水與斷枝，再登太武山接受四尊風獅爺授勳！';
@@ -4191,8 +4449,9 @@ $('hud').classList.remove('hidden'); $('tasks').classList.remove('hidden');
 $('safetyLabel').textContent='村落安全度';
 AudioSys.init(); AudioSys.setStorm(0.03);
 [player,grandma,xiaoyu,wangbo].forEach(function(p){
-p.scale.set(baseScale(p),baseScale(p),baseScale(p)); armsReset(p); p.position.y=0;
+applyPose(p,POSE_STAND); p.userData.poseActive=false; p.userData.poseStep=-1; p.position.y=0;
 });
+state.camLookY=1.9;
 setEnvironment('tunnel');
 player.position.set(TUNNEL.x,0,TUNNEL.z+13.8); player.rotation.y=0;
 grandma.position.set(TUNNEL.x-1.2,0,TUNNEL.z+11.8);
@@ -4516,15 +4775,16 @@ return '<div class="codex-item"><div class="face">獅</div>'+
 var skills=[
 '緊急避難包整備：3 天維生、輕便免加熱',
 '防颱整備：清排水溝、米字膠帶、收盆栽，停電用手電筒不用明火',
-'強震保命：趴下、掩護、穩住，遠離玻璃與傾倒家具',
+'強震保命：趴下跪在桌邊、掩護鑽入桌下一手護頭、穩住另一手捉桌腳',
 '救援與撤離：哨子三短音、槓桿原理、空曠路線與綠色指標',
 '災後巡檢：查裂縫、關瓦斯、巡倒清刷、通報斷枝與垂落電線'
 ];
 $('skillList').innerHTML=skills.map(function(s){ return '<li>'+s+'</li>'; }).join('');
 $('finalExtras').classList.remove('hidden');
 $('nextLevelBtn').classList.add('hidden');
+$('certBox').classList.remove('hidden'); $('certBtn').classList.remove('hidden');
 $('downloadBtn').textContent='下載 9:16 避難包圖卡';
-$('teaserText').innerHTML='<b>全關卡完成！</b>下載你的專屬避難包圖卡，回家和家人一起檢視真正的避難包——記得<b>每半年檢查一次</b>電池、水與藥品效期。';
+$('teaserText').innerHTML='<b>全關卡完成！</b>下載通關證書與專屬避難包圖卡，回家和家人一起檢視真正的避難包——記得<b>每半年檢查一次</b>電池、水與藥品效期。';
 $('settlement').classList.remove('hidden');
 $('joystick').classList.add('hidden');
 $('interactBtn').classList.add('hidden');
@@ -4815,6 +5075,10 @@ centerProps.shelfPivot.rotation.z=Math.sin(elapsed*21)*0.022;
 if(centerProps.cabinet)centerProps.cabinet.rotation.z=Math.sin(elapsed*19+1)*0.03;
 if(centerProps.lampPivot)centerProps.lampPivot.rotation.z=Math.sin(elapsed*3.4)*0.38;
 if(centerProps.table)centerProps.table.position.y=Math.abs(Math.sin(elapsed*23))*0.03;
+[player,grandma,xiaoyu].forEach(function(pp,pi){
+if(pp.userData.poseActive&&pp.userData.poseTarget&&!reducedMotion)
+pp.userData.body.rotation.x=pp.userData.poseTarget.bodyX+Math.sin(elapsed*29+pi*2.1)*0.014;
+});
 }else{
 if(centerProps.lampPivot)centerProps.lampPivot.rotation.z*=0.96;
 if(centerProps.table)centerProps.table.position.y=0;
@@ -4991,7 +5255,7 @@ if(state.area==='summit')dist=Math.max(dist,12);
         camera.position.y+=(Math.random()-0.5)*shake*0.7;
         shake=Math.max(0,shake-dt*1.4);
       }
-      camera.lookAt(player.position.x,1.9,player.position.z);
+      camera.lookAt(player.position.x,state.camLookY==null?1.9:state.camLookY,player.position.z);
     }
     renderer.render(scene,camera);
   }catch(err){
@@ -5000,8 +5264,30 @@ if(state.area==='summit')dist=Math.max(dist,12);
   }
 }
 camera.position.set(14,10,20); camera.lookAt(0,3,-4);
+function poseQteDemo(step){
+state.level=2; state.phase='qte'; state.l2.stage='quake'; state.l2.qteStep=step;
+state.l2.qteTime=8; state.l2.guideLock=true; state.quaking=true;
+setEnvironment('center');
+$('titleCard').classList.add('hidden'); $('dialogue').classList.add('hidden');
+$('hud').classList.remove('hidden'); $('tasks').classList.remove('hidden');
+hideBanner();
+if(centerProps.shelterLight)centerProps.shelterLight.intensity=16;
+camYaw=0.3; camPitch=0.16; camDist=9.6; state.camLookY=0.95;
+[[grandma,QTE_SPOTS.grandma],[player,QTE_SPOTS.player],[xiaoyu,QTE_SPOTS.xiaoyu]].forEach(function(pair){
+var pp=pair[0],spot=pair[1];
+pp.visible=true;
+pp.position.set(spot.x,0,step===0?spot.dropZ:spot.z);
+pp.rotation.y=spot.ry;
+poseStep(pp,step,spot,0);
+});
+resetQteButtons();
+$('qteHint').innerHTML=QTE_HINTS[step];
+$('qte').classList.remove('hidden');
+snapCamera();
+}
 window.__fengGame={state:state,startLevel2:startLevel2,startLevel3:startLevel3,pressQte:pressQte,
-pressLever:pressLever,pressInspect:pressInspect,interact:interact,OBJECTIVES:OBJECTIVES,player:player};
+pressLever:pressLever,pressInspect:pressInspect,interact:interact,OBJECTIVES:OBJECTIVES,player:player,
+poseQteDemo:poseQteDemo,settlement3:settlement3};
 animate();
 })();
 </script>
