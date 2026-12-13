@@ -307,22 +307,27 @@
   }
 </style>
 <style>
-  /* ---------- Language toggle (中文 / English) ---------- */
-  #langToggle{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:80;
-    display:flex;background:rgba(16,24,38,.88);border:1px solid rgba(242,181,68,.55);border-radius:999px;
-    padding:3px;gap:2px;backdrop-filter:blur(6px);box-shadow:0 6px 20px rgba(0,0,0,.4);}
-  #langToggle button{border:none;background:transparent;color:#aebdd1;font-family:inherit;
-    font-size:13.5px;font-weight:800;padding:7px 14px;border-radius:999px;min-height:36px;line-height:1.2;}
+  /* ---------- Language toggle (中文 / English) ----------
+     Always visible: opening title screen and in game alike.
+     Fixed at the top-right, clear of the browser bar (safe-area
+     inset + margin) and well above the title card, which is
+     anchored to the bottom of the screen. */
+  #langToggle{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:90;
+    display:flex;visibility:visible;opacity:1;pointer-events:auto;
+    background:rgba(13,20,33,.96);border:1.5px solid var(--gold);border-radius:999px;
+    padding:3px;gap:2px;box-shadow:0 8px 24px rgba(0,0,0,.55);}
+  #langToggle button{border:none;background:transparent;color:#d7e2f0;font-family:inherit;
+    font-size:14px;font-weight:800;padding:8px 15px;border-radius:999px;min-height:40px;line-height:1.2;}
   #langToggle button.active{background:linear-gradient(180deg,#ffc95e,#e89b2e);color:#2a1a05;}
   #langToggle button:active{transform:scale(.95);}
   /* keep HUD clear of the toggle */
-  #hud{padding-right:158px;}
-  #backpack{top:calc(64px + env(safe-area-inset-top,0px));
-    max-height:calc(100dvh - 76px - var(--safe-bottom));}
+  #hud{padding-right:172px;}
+  #backpack{top:calc(70px + env(safe-area-inset-top,0px));
+    max-height:calc(100dvh - 82px - var(--safe-bottom));}
   @media (max-width:640px){
-    #langToggle{right:10px;padding:2px;}
-    #langToggle button{font-size:12.5px;padding:6px 10px;min-height:34px;}
-    #hud{padding-right:128px;gap:6px;}
+    #langToggle{top:calc(12px + env(safe-area-inset-top,0px));right:10px;padding:3px;}
+    #langToggle button{font-size:13px;padding:8px 12px;min-height:40px;}
+    #hud{padding-right:146px;gap:6px;}
     #timerChip{padding:4px 12px 6px;}
     #backpack{top:auto;max-height:calc(100dvh - 90px);}
   }
