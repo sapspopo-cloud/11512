@@ -1041,8 +1041,8 @@ var I18N_DICT = {
 "嘶嘶聲": "hissing sound",
 "，空氣裡有淡淡的瓦斯味。記住：": ", and a faint smell of gas in the air. Remember: ",
 "不要開關任何電器": "don't switch any electrical devices on or off",
-"，先把總開關轉緊！": " — first, turn the main valve shut tight!",
-"逆時針轉動總開關": "Turn the main valve counterclockwise",
+"，先順時針把總開關轉緊關閉！": " — first, turn the main valve clockwise to shut it tight!",
+"順時針轉動總開關": "Turn the main valve clockwise to close it",
 "再轉緊一點": "Turn it a little tighter",
 "確認嘶嘶聲停止": "Confirm the hissing has stopped",
 "開關開始轉動了，嘶嘶聲變小了……": "The valve is turning, and the hissing is getting quieter...",
@@ -2607,14 +2607,18 @@ var l3Props={}, summitProps={}, summitLions=[], hoopoe=null, confetti=null;
   box(1.7,0.22,0.9,0x6e7278,0,0.11,0,gas,1);
   var pipe=cyl(0.09,0.09,1.5,0x7a8a94,-0.75,1.35,0,gas,9);
   var pipe2=cyl(0.09,0.09,1.1,0x7a8a94,-1.25,2.05,0,gas,9); pipe2.rotation.z=Math.PI/2;
-  var wheel=new THREE.Group(); wheel.position.set(0.35,1.55,0.45); gas.add(wheel);
+  /* wheel face turned toward the player's stand point (east, +X) so the
+     closing rotation reads clearly on screen: clockwise = closed */
+  var wheelFace=new THREE.Group(); wheelFace.position.set(0.35,1.55,0.45);
+  wheelFace.rotation.y=Math.PI/2; gas.add(wheelFace);
+  var wheel=new THREE.Group(); wheelFace.add(wheel);
   var rimT=new THREE.Mesh(new THREE.TorusGeometry(0.42,0.075,9,24),mat(0xc23b31,0.55));
   rimT.castShadow=true; wheel.add(rimT);
   [0,Math.PI/3,2*Math.PI/3].forEach(function(a){
     var spoke=box(0.8,0.09,0.09,0xc23b31,0,0,0,wheel,0.55); spoke.rotation.z=a;
   });
   ball(0.14,0x7a4d08,0,0,0.05,wheel);
-  cyl(0.07,0.07,0.55,0x7a8a94,0.35,1.55,0.18,gas,8).rotation.x=Math.PI/2;
+  cyl(0.07,0.07,0.55,0x7a8a94,0.08,1.55,0.45,gas,8).rotation.z=Math.PI/2;
   var gasSign=new THREE.Mesh(new THREE.PlaneGeometry(1.5,0.56),
     new THREE.MeshStandardMaterial({map:plaqueTex('瓦斯總開關'),roughness:0.8}));
   gasSign.position.set(0,2.55,0.3); gas.add(gasSign);
@@ -4567,8 +4571,8 @@ toast('點「清單」展開任務，點任務可自動導航：先去關閉微�
 }
 var INSPECT={
 gas:{title:'巡檢一：微漏的瓦斯總開關',
-desc:'陳阿嬤家牆邊傳來<b>嘶嘶聲</b>，空氣裡有淡淡的瓦斯味。記住：<b>不要開關任何電器</b>，先把總開關轉緊！',
-steps:['逆時針轉動總開關','再轉緊一點','確認嘶嘶聲停止'],
+desc:'陳阿嬤家牆邊傳來<b>嘶嘶聲</b>，空氣裡有淡淡的瓦斯味。記住：<b>不要開關任何電器</b>，先順時針把總開關轉緊關閉！',
+steps:['順時針轉動總開關','再轉緊一點','確認嘶嘶聲停止'],
 stepDesc:['開關開始轉動了，嘶嘶聲變小了……','快好了，再轉緊一點！','最後確認：嘶嘶聲完全停止了嗎？'],
 cardTitle:'瓦斯漏氣這樣做',
 card:'聞到瓦斯味時，<b>不要開關電燈或電器</b>（火花可能引燃），先<b>關閉瓦斯總開關</b>、打開門窗通風，人員離開現場，再打 <b>119</b> 或瓦斯公司通報。災後也要檢查牆面<b>裂縫與傾斜</b>，有疑慮先不要進屋。'},
@@ -4614,6 +4618,7 @@ player.userData.armR.rotation.x=-1.3;
 setTimeout(function(){ player.userData.armR.rotation.x=0; },450);
 if(id==='gas'){
 AudioSys.hiss();
+/* clockwise rotation closes the gas valve (top of wheel moves right) */
 var from=l3Props.gasWheel.rotation.z, to=from-2.2;
 addTween(0.55,function(k){ l3Props.gasWheel.rotation.z=from+(to-from)*k; },null);
 if(l3Props.hiss)l3Props.hiss.material.opacity=0.75*(1-(step+1)/def.steps.length);
