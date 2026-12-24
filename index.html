@@ -269,6 +269,7 @@
   #leverZone{position:absolute;top:0;bottom:0;background:rgba(46,196,182,.55);border-left:2px solid var(--teal);border-right:2px solid var(--teal);}
   #leverNeedle{position:absolute;top:2px;bottom:2px;width:8px;margin-left:-4px;background:var(--gold2);
     border-radius:4px;box-shadow:0 0 10px rgba(255,217,122,.9);}
+  .rescue-warning{background:rgba(214,69,65,.18);border:1.5px solid var(--red);color:#ffd9d6;border-radius:10px;padding:8px 12px;font-weight:800;font-size:14px;line-height:1.6;}
   #leverCount,#sosProgress{font-weight:900;color:var(--gold2);font-size:16px;margin:8px 0 12px;letter-spacing:.2em;}
   #sosBtns{display:flex;gap:10px;}
   #sosBtns .big-btn{flex:1;padding:13px 8px;font-size:17px;}
@@ -422,18 +423,19 @@
 
 <section id="qte" class="hidden" aria-label="地震保命三步驟">
   <h3>保命三步驟：依序按下！</h3>
-  <p id="qteHint">地牛翻身了！先<b>趴下</b>：降低重心、雙腳跪在桌邊地上，不要亂跑！</p>
+  <p id="qteHint">地牛翻身了！先<b>趴下</b>：像小狗一樣趴低，膝蓋跪地、手肘撐地，鑽到桌子下面，不要蹲著、不要亂跑！</p>
   <div id="qteBarWrap"><div id="qteBar"></div></div>
   <div id="qteBtns">
-    <button class="qte-btn" data-qte="0"><span class="qte-icon" aria-hidden="true"><svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M27 11 H45 M29.5 11 V31 M42.5 11 V31"/><circle cx="15" cy="8.5" r="3.6" fill="currentColor" stroke="none"/><path d="M14 12.5 L10 20 M10 20 L14.5 26.5 M14.5 26.5 H7.5 M10 20 L6.5 27 M13 14.5 L18.5 22.5"/></svg></span><span class="zh">趴下</span><span class="en">DROP</span><span class="key">鍵盤 D</span></button>
-    <button class="qte-btn" data-qte="1"><span class="qte-icon" aria-hidden="true"><svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8 H44 M11 8 V31 M41 8 V31"/><circle cx="31" cy="17" r="3.6" fill="currentColor" stroke="none"/><path d="M28 19.5 L19 23.5 M19 23.5 L23 29.5 M23 29.5 H14 M27 20.5 L30 13.5 M27 21.5 L32 28.5"/></svg></span><span class="zh">掩護</span><span class="en">COVER</span><span class="key">鍵盤 C</span></button>
-    <button class="qte-btn" data-qte="2"><span class="qte-icon" aria-hidden="true"><svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8 H44 M11 8 V31 M41 8 V31"/><circle cx="27" cy="17" r="3.6" fill="currentColor" stroke="none"/><path d="M24 19.5 L16 23.5 M16 23.5 L20 29.5 M20 29.5 H12 M23 20.5 L26 13.5 M24 21.5 L40 24.5"/></svg></span><span class="zh">穩住</span><span class="en">HOLD ON</span><span class="key">鍵盤 H</span></button>
+    <button class="qte-btn" data-qte="0"><span class="qte-icon" aria-hidden="true"><svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7 H44 M7 7 V32 M41 7 V32"/><circle cx="34" cy="20" r="3.4" fill="currentColor" stroke="none"/><path d="M31 19 L19 17 M19 17 L16 25 L9 25 M27 20 L27 27 L33 27 M23 19 L23 27 L29 27"/></svg></span><span class="zh">趴下</span><span class="en">DROP</span><span class="key">鍵盤 D</span></button>
+    <button class="qte-btn" data-qte="1"><span class="qte-icon" aria-hidden="true"><svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7 H44 M7 7 V32 M41 7 V32"/><circle cx="34" cy="20" r="3.4" fill="currentColor" stroke="none"/><path d="M31 19 L19 17 M19 17 L16 25 L9 25 M28 18 L33 14.5 L37.5 16.5 M23 19 L23 27 L29 27"/></svg></span><span class="zh">掩護</span><span class="en">COVER</span><span class="key">鍵盤 C</span></button>
+    <button class="qte-btn" data-qte="2"><span class="qte-icon" aria-hidden="true"><svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7 H44 M7 7 V32 M41 7 V32"/><circle cx="32" cy="20" r="3.4" fill="currentColor" stroke="none"/><path d="M29 19 L18 17 M18 17 L15 25 L8 25 M26 18 L31 14.5 L35.5 16.5 M24 20 L39 24"/></svg></span><span class="zh">穩住</span><span class="en">HOLD ON</span><span class="key">鍵盤 H</span></button>
   </div>
 </section>
 
 <section id="leverGame" class="hidden" aria-label="槓桿救援">
   <h3>槓桿救援：撬起書櫃</h3>
   <p>長木棍當槓桿、小石頭當支點。指針進入<b style="color:var(--teal)">綠色區</b>時按下「撬！」，成功 3 次就能抬起書櫃。</p>
+  <p class="rescue-warning">警語：無法安全救援時不要硬搬，立刻打 119，請消防救護人員來幫忙！</p>
   <div id="leverTrack"><div id="leverZone"></div><div id="leverNeedle"></div></div>
   <p id="leverCount">撬起進度 0 / 3</p>
   <button class="big-btn" id="leverBtn">撬！</button>
@@ -822,6 +824,28 @@ var I18N_DICT = {
 "避難包圖卡已下載，回家和家人一起檢查吧！": "Your emergency-kit card has downloaded. Go home and check your real kit with your family!",
 /* ---- level 2 ---- */
 "隊伍安全度": "Team Safety",
+"：像小狗一樣趴低，膝蓋跪地、手肘撐地，鑽到桌子下面，不要蹲著、不要亂跑！": ": get down low like a dog — knees on the floor, elbows down — and get under the table. Don't squat, and don't run around!",
+"：整個身體都在桌子下面，一隻手放在頭上護住頭頸，另一隻手肘撐地！": ": your whole body is under the table, one hand on your head to protect your head and neck, the other elbow on the floor!",
+"：一手護頭、另一手抓緊桌腳，膝蓋跪地、身體趴低，等震動停！": ": one hand on your head, the other gripping the table leg, knees on the floor and body low, until the shaking stops!",
+"——像小狗一樣，膝蓋跪地、手肘撐地，鑽到桌子下面！」": " with me — like a dog, knees on the floor, elbows down, under the table!”",
+"「小宇震動沒停不能跑出門！屋瓦會掉下來——快鑽到桌子下面，一手放頭上": "“Xiaoyu, you can't run outside while it's still shaking! Roof tiles will fall — get under the table, put one hand on your head and ",
+"！一手護頭、另一手抓緊桌腳，膝蓋跪地、身體趴低，等震動過去！」": "! One hand on your head, the other gripping the table leg, knees on the floor and body low, until the shaking passes!”",
+"書櫃倒了！王伯伯被壓在書櫃下面！": "The bookshelf fell! Uncle Wang is pinned under it!",
+"要像小狗一樣——膝蓋跪地、手肘撐地，整個身體躲在桌子下面，不要蹲著；": " means getting down like a dog — knees on the floor, elbows down, your whole body under the table, not squatting; ",
+"一手護頭，": " one hand on your head, ",
+"另一手抓緊桌腳，震動停了再移動。": " the other gripping the table leg, and only move after the shaking stops.",
+"：像小狗一樣趴低，膝蓋跪地、手肘撐地，鑽到堅固的桌子下面，不要蹲著；": ": get down low like a dog — knees on the floor, elbows down — under a sturdy table, not squatting; ",
+"：整個身體都在桌子下面，一隻手放在頭上護住頭頸；": ": your whole body under the table, one hand on your head to protect your head and neck; ",
+"：一手護頭、另一手抓緊桌腳，直到震動停止。": ": one hand on your head, the other gripping the table leg, until the shaking stops.",
+"咳咳……有人在嗎？書櫃倒下來壓住我的腳，我被壓在櫃子下面，動不了……": "Cough, cough... is anyone there? The bookshelf fell on my leg — I'm pinned under it and can't move...",
+"是王伯伯被書櫃壓住了！先確認現場安全、王伯伯能回應。我們用槓桿慢慢抬；如果抬不動、書櫃不穩或傷勢嚴重，": "Uncle Wang is pinned under the bookshelf! First make sure the scene is safe and he can answer. We'll lift slowly with a lever; if it won't budge, the shelf is unstable, or he's badly hurt, ",
+"不要硬搬，立刻打 119": "don't force it — call 119 right away",
+"，請消防救護人員來幫忙！": " and let firefighters and paramedics help!",
+"小宇，我們先救人：先用": "Xiaoyu, let's rescue him first: use the ",
+"聽到了！我被倒下的書櫃壓住腳，整個人卡在櫃子下面動不了……": "I hear you! The fallen bookshelf is on my leg — I'm trapped under it and can't move...",
+"定位成功！王伯伯被書櫃壓住腳。去拿長木棍吧": "Located him! Uncle Wang's leg is pinned under the bookshelf. Go get the long wooden stick.",
+"手滑了！不要硬撬，等指針進綠色區再撬": "Your hand slipped! Don't force it — wait until the needle is in the green zone, then pry.",
+"警語：無法安全救援時不要硬搬，立刻打 119，請消防救護人員來幫忙！": "Warning: if you cannot rescue safely, don't force it — call 119 right away and let firefighters and paramedics help!",
 "地震警戒": "Earthquake Alert",
 "第二關：地牛翻身": "Level 2: When the Earth Shakes",
 "颱風終於過去了。陳阿嬤、小宇，我們先在": "The typhoon is finally over. Grandma Chen, Xiaoyu, let's rest here in the ",
@@ -831,43 +855,31 @@ var I18N_DICT = {
 "巡守員，腳下的大地……有點不對勁。記住牆上海報的": "Ranger, the ground under our feet... feels wrong. Remember the ",
 "地牛翻身了！先": "The earth is shaking! First, ",
 "趴下（Drop）": "DROP",
-"：降低重心、雙腳跪在桌邊地上，不要亂跑！": ": get low and kneel on the floor beside the table. Don't run around!",
 "阿嬤跟上來了！快": "Grandma is following! Quickly, ",
 "掩護（Cover）": "COVER",
-"：鑽入桌子底下，一隻手放在頭上護住頭頸！": ": crawl under the table and put one hand on your head to protect your head and neck!",
 "小宇別衝出門！最後": "Xiaoyu, don't rush out the door! Finally, ",
 "穩住（Hold on）": "HOLD ON",
-"：在桌下用另一隻手捉住桌腳，等震動停！": ": under the table, grab the table leg with your other hand and wait for the shaking to stop!",
 "地震速報！強震來襲！": "Earthquake Alert! Strong quake!",
 "國家級警報：金門地區發生強震，請立即趴下、掩護、穩住！": "National alert: a strong earthquake has struck the Kinmen area. Drop, Cover, and Hold On immediately!",
 "小宇衝到門口了——震動中亂跑很危險！": "Xiaoyu ran to the door — running around during shaking is very dangerous!",
 "「阿嬤不要管櫃子！跟我": "“Grandma, forget the cabinet! ",
-"——降低重心，雙腳跪在桌邊地上！」": " with me — get low and kneel on the floor beside the table!”",
-"「小宇震動沒停不能跑出門！屋瓦會掉下來——快鑽進桌下，一手放頭上": "“Xiaoyu, you can't run outside while it's still shaking! Roof tiles will fall — crawl under the table, put one hand on your head and ",
 "！」": "!”",
 "「大家": "“Everyone, ",
-"！一手護頭、另一手捉住桌腳，等震動過去！」": "! One hand on your head, the other grabbing the table leg, until the shaking passes!”",
 "來不及了，震動更強了！冷靜，重新依序：": "Too slow — the shaking is getting stronger! Stay calm and start again in order: ",
 "趴下 → 掩護 → 穩住": "DROP → COVER → HOLD ON",
 "不要慌！保命三步驟再來一次": "Don't panic! Do Drop, Cover, Hold On once more.",
 "黃金保命法則達成！": "Golden life-saving rule achieved!",
 "穩住，震動快停了……": "Hold on — the shaking is almost over...",
-"書櫃倒了！角落好像有人……": "The bookshelf fell! There seems to be someone in the corner...",
 "哎唷……好險躲在桌子下，不然玻璃櫃倒下來就糟了。": "Oh my... good thing we hid under the table, or the falling glass cabinet would have been terrible.",
 "我剛剛差點衝出去，幸好你拉住我。外面屋瓦真的掉了一地！": "I almost ran outside just now. Luckily you held me back — roof tiles really did fall all over the ground!",
 "記住：地震時": "Remember: during an earthquake, ",
 "趴下、掩護、穩住": "Drop, Cover, Hold On",
-"跪進桌下、": " kneel under the table, ",
 "一手護頭、": " one hand on your head, ",
-"另一手捉桌腳，震動停了再移動。": " the other grabbing the table leg, and only move after the shaking stops.",
 "黃金保命法則": "The Golden Life-Saving Rule",
 "強震發生時切勿驚慌衝出屋外——掉落的": "When a strong earthquake strikes, never panic and rush outside — falling ",
 "屋瓦、磚牆、招牌": "roof tiles, brick walls, and signs",
 "最傷人。立刻": " hurt the most people. Immediately ",
 "趴下（Drop）、掩護（Cover）、穩住（Hold on）": "Drop, Cover, and Hold On",
-"：降低重心、雙腳跪在桌邊地上；": ": get low and kneel on the floor beside a sturdy table; ",
-"：鑽入桌下，一隻手放在頭上護住頭頸；": ": crawl under the table with one hand on your head to protect your head and neck; ",
-"：在桌下用另一隻手捉住桌腳，直到震動停止。": ": under the table, grab the table leg with your other hand until the shaking stops.",
 "警報：餘震與海嘯警戒": "Alert: Aftershock and Tsunami Warning",
 "強震後可能有強烈餘震，請前往地下民防坑道避難！": "Strong aftershocks may follow. Please go to the underground civil-defense tunnel to shelter!",
 "巡守員！強震引發警報，隨時可能有": "Ranger! The strong quake has triggered an alert — a ",
@@ -875,7 +887,6 @@ var I18N_DICT = {
 "，老舊紅磚牆已經鬆動。快帶大家前往": " could come at any time, and the old red-brick walls are already loose. Hurry and lead everyone to the ",
 "地下民防坑道": "underground civil-defense tunnel",
 "避難！": " to shelter!",
-"咳咳……有人在嗎？我的腳被倒下的書櫃卡住了……": "Cough, cough... is anyone there? My leg is trapped under the fallen bookshelf...",
 "是王伯伯！小宇，我們先救人：先用": "It's Uncle Wang! Xiaoyu, let's rescue him first: use the ",
 "確認位置，再找": " to confirm where he is, then find a ",
 "長木棍": "long wooden stick",
@@ -884,12 +895,10 @@ var I18N_DICT = {
 "點「清單」展開任務，點任務可自動導航：先吹哨子定位王伯伯": "Tap “Tasks” to open the list, then tap a task to auto-navigate: first blow the whistle to locate Uncle Wang.",
 "我用避難包裡的": "I'll blow three short blasts on the ",
 "吹三短音——嗶、嗶、嗶！王伯伯，聽到請回應！": " from my emergency kit — beep, beep, beep! Uncle Wang, if you hear me, please answer!",
-"聽到了！我在書櫃後面的角落，腳被壓住動不了……": "I hear you! I'm in the corner behind the bookshelf. My leg is pinned and I can't move...",
 "你的避難包沒帶哨子？用我的！受困求救要吹": "Your kit doesn't have a whistle? Use mine! To call for help when trapped, blow ",
 "三短音": "three short blasts",
 "，省力又穿透。": " — it saves your strength and carries far.",
 "嗶、嗶、嗶！王伯伯，聽到請回應！": "Beep, beep, beep! Uncle Wang, if you hear me, please answer!",
-"定位成功！王伯伯在書櫃後方。去拿長木棍吧": "Located him! Uncle Wang is behind the bookshelf. Go get the long wooden stick.",
 "長木棍找到了！把小石頭墊在書櫃邊當": "Found the long stick! Put the small stone beside the bookshelf as a ",
 "支點": "fulcrum",
 "，用力壓另一端——這就是": ", then push down hard on the other end — that's the ",
@@ -1159,7 +1168,7 @@ var I18N_DICT = {
 "・已點亮": " · lit up",
 "緊急避難包整備：3 天維生、輕便免加熱": "Emergency kit: 3 days of survival, light, no cooking needed",
 "防颱整備：清排水溝、米字膠帶、收盆栽，停電用手電筒不用明火": "Typhoon readiness: clear drains, crisscross tape, bring in pots, flashlight not open flame during blackouts",
-"強震保命：趴下跪在桌邊、掩護鑽入桌下一手護頭、穩住另一手捉桌腳": "Earthquake safety: Drop and kneel beside the table, Cover under it with one hand on your head, Hold On to the table leg with the other hand",
+"強震保命：趴下像小狗一樣膝蓋跪地、手肘撐地躲在桌下，掩護一手護頭、穩住另一手抓桌腳；無法安全救援時不要硬搬，立刻打 119": "Earthquake safety: Drop like a dog — knees on the floor, elbows down, under the table — Cover with one hand on your head, Hold On to the table leg; if you cannot rescue safely, don't force it, call 119",
 "救援與撤離：哨子三短音、槓桿原理、空曠路線與綠色指標": "Rescue and evacuation: three whistle blasts, lever principle, open routes and green signs",
 "災後巡檢：查裂縫、關瓦斯、巡倒清刷、通報斷枝與垂落電線": "Post-disaster inspection: check cracks, turn off gas, Inspect-Empty-Clean-Scrub, report branches and fallen lines",
 "下載 9:16 避難包圖卡": "Download the 9:16 Emergency-Kit Card",
@@ -2106,12 +2115,13 @@ function makePerson(o){
     box(0.44,0.3,0.1,0xf2b544,0,0.72,-0.62,body);
     box(0.5,0.1,0.36,0x8f2f28,0,0.98,-0.42,body);
   }
+  var cane=null;
   if(o.cane){
-    var cane=cyl(0.035,0.035,1.25,0x7a5230,0.55,0.62,0.18,g,7); cane.rotation.z=0.12;
+    cane=cyl(0.035,0.035,1.25,0x7a5230,0.55,0.62,0.18,g,7); cane.rotation.z=0.12;
   }
   g.userData={body:body,legL:legL.leg,legR:legR.leg,shinL:legL.shin,shinR:legR.shin,
     shoeL:legL.shoe,shoeR:legR.shoe,armL:armL.arm,armR:armR.arm,foreL:armL.fore,foreR:armR.fore,
-    poseActive:false,poseStep:-1};
+    poseActive:false,poseStep:-1,cane:(typeof cane!=='undefined'?cane:null)};
   scene.add(g);
   return g;
 }
@@ -3672,14 +3682,21 @@ if(done)done();
 }
 function baseScale(p){ return p.userData.baseScale||1;}
 /* ---- Drop / Cover / Hold On poses (official pictogram sequence) ----
-   趴下 Drop:  get low, both knees on the floor beside the table.
-   掩護 Cover: crawl under the table, one hand on top of the head.
-   穩住 Hold:  stay under the table, other hand gripping a table leg.
+   Not a squat: the whole body goes low under the table like a dog —
+   torso near-horizontal, both knees on the floor, shins folded back,
+   elbows on the floor with forearms flat in front.
+   趴下 Drop:  dog pose under the table, both elbows down.
+   掩護 Cover: one hand on top of the head, other elbow still down.
+   穩住 Hold:  hand stays on the head, other hand grips a table leg low.
    A pose is a set of joint channels tweened together. */
 var POSE_STAND={bodyY:0.78,bodyZ:0,bodyX:0,hipX:0.17,hipY:0.78,hipZ:0,legX:0,shinX:0,shoeX:0,scaleF:1,
 armLX:0,armLZ:0,foreLX:0,foreLZ:0,armRX:0,armRZ:0,foreRX:0,foreRZ:0};
-var POSE_KNEEL={bodyY:0.42,bodyZ:-0.1,bodyX:0.52,hipX:0.22,hipY:0.5,hipZ:-0.02,legX:-0.62,shinX:2.19,shoeX:-1.25,scaleF:0.82,
-armLX:-0.55,armLZ:-0.18,foreLX:-0.15,foreLZ:0,armRX:-0.55,armRZ:0.18,foreRX:-0.15,foreRZ:0};
+var POSE_KNEEL={bodyY:0.26,bodyZ:-0.32,bodyX:1.45,hipX:0.24,hipY:0.3,hipZ:-0.4,legX:-1.0,shinX:2.52,shoeX:-0.9,scaleF:0.92,
+armLX:-1.63,armLZ:-0.22,foreLX:-1.27,foreLZ:0.1,armRX:-1.63,armRZ:0.22,foreRX:-1.27,foreRZ:-0.1};
+/* Uncle Wang pinned by the fallen bookshelf: sitting on the floor facing
+   out, legs stretched forward under the shelf, torso/head above it. */
+var POSE_TRAPPED={bodyY:0.34,bodyZ:-0.15,bodyX:-0.18,hipX:0.2,hipY:0.3,hipZ:0.05,legX:-1.35,shinX:0.12,shoeX:0.4,scaleF:1,
+armLX:0.5,armLZ:-0.55,foreLX:-0.25,foreLZ:0,armRX:-0.7,armRZ:0.5,foreRX:-0.5,foreRZ:0};
 function poseChannels(p){
 var u=p.userData;
 return {bodyY:u.body.position.y,bodyZ:u.body.position.z,bodyX:u.body.rotation.x,
@@ -3753,7 +3770,7 @@ var out={}, i, key;
 for(i=0;i<arguments.length;i++)for(key in arguments[i])out[key]=arguments[i][key];
 return out;
 }
-/* step 0 kneel beside table, 1 under table + hand on head, 2 + grab leg */
+/* step 0 dog pose under table, 1 + hand on head, 2 + grab leg low */
 function poseStep(p,step,spot,dur){
 var target=mergePose(POSE_KNEEL);
 if(step>=1)target=mergePose(target,coverChannels(spot.cover));
@@ -3884,8 +3901,10 @@ grandma.position.set(CENTER.x-5.7,0,CENTER.z-3.3); grandma.rotation.y=-0.7;
 xiaoyu.visible=true;
 xiaoyu.position.set(CENTER.x+4.7,0,CENTER.z+3.7); xiaoyu.rotation.y=Math.PI+0.4;
 wangbo.visible=false;
-wangbo.position.set(CENTER.x+8.2,0,CENTER.z-5.7); wangbo.rotation.y=-Math.PI/2;
-wangbo.scale.y=0.62;
+wangbo.position.set(CENTER.x+7.4,0,CENTER.z-3.15); wangbo.rotation.set(0,0,0);
+applyPose(wangbo,POSE_TRAPPED);
+wangbo.userData.poseActive=true; wangbo.userData.poseStep=-1;
+if(wangbo.userData.cane)wangbo.userData.cane.visible=false;
 centerProps.shelfPivot.rotation.set(0,0,0);
 centerProps.fallenBooks.visible=false;
 centerProps.stick.visible=true;
@@ -3906,16 +3925,17 @@ showDialogue([
 }
 
 var QTE_HINTS=[
-'地牛翻身了！先<b>趴下（Drop）</b>：降低重心、雙腳跪在桌邊地上，不要亂跑！',
-'阿嬤跟上來了！快<b>掩護（Cover）</b>：鑽入桌子底下，一隻手放在頭上護住頭頸！',
-'小宇別衝出門！最後<b>穩住（Hold on）</b>：在桌下用另一隻手捉住桌腳，等震動停！'
+'地牛翻身了！先<b>趴下（Drop）</b>：像小狗一樣趴低，膝蓋跪地、手肘撐地，鑽到桌子下面，不要蹲著、不要亂跑！',
+'阿嬤跟上來了！快<b>掩護（Cover）</b>：整個身體都在桌子下面，一隻手放在頭上護住頭頸，另一隻手肘撐地！',
+'小宇別衝出門！最後<b>穩住（Hold on）</b>：一手護頭、另一手抓緊桌腳，膝蓋跪地、身體趴低，等震動停！'
 ];
-/* each person kneels beside the table, slides under it, then grips the
-   front table leg nearest them with the hand that is not on their head */
+/* each person drops into the dog pose fully under the tabletop
+   (head, torso, knees and feet all beneath it), then grips the front
+   table leg low, near the floor, with the hand not on their head */
 var QTE_SPOTS={
-grandma:{x:CENTER.x-1.02,dropZ:CENTER.z+1.18,z:CENTER.z-0.18,ry:-0.06,cover:'R',leg:[CENTER.x-1.55,0.68,CENTER.z+0.52]},
-player:{x:CENTER.x+0.35,dropZ:CENTER.z+1.18,z:CENTER.z-0.18,ry:0.06,cover:'R',leg:[CENTER.x,0.68,CENTER.z+0.52]},
-xiaoyu:{x:CENTER.x+1.22,dropZ:CENTER.z+1.18,z:CENTER.z-0.18,ry:0.06,cover:'L',leg:[CENTER.x+1.55,0.68,CENTER.z+0.52]}
+grandma:{x:CENTER.x-1.02,dropZ:CENTER.z-0.28,z:CENTER.z-0.55,ry:-0.06,cover:'R',leg:[CENTER.x-1.55,0.32,CENTER.z+0.38]},
+player:{x:CENTER.x+0.35,dropZ:CENTER.z-0.28,z:CENTER.z-0.55,ry:0.06,cover:'R',leg:[CENTER.x,0.32,CENTER.z+0.38]},
+xiaoyu:{x:CENTER.x+1.22,dropZ:CENTER.z-0.28,z:CENTER.z-0.55,ry:0.06,cover:'L',leg:[CENTER.x+1.55,0.32,CENTER.z+0.38]}
 };
 function slideUnder(p,spot,dur){
 var sx=p.position.x,sz=p.position.z,sry=p.rotation.y;
@@ -3934,15 +3954,14 @@ state.l2.stage='quake'; state.phase='busy'; state.autoWalk=null;
 showBanner('地震速報！強震來襲！','國家級警報：金門地區發生強震，請立即趴下、掩護、穩住！',true);
 AudioSys.alarm(); AudioSys.rumble(true);
 state.quaking=true; shake=0.55;
-camYaw=0.3; camPitch=0.16; camDist=9.6; state.camLookY=0.95;
+camYaw=0.55; camPitch=0.22; camDist=9.2; state.camLookY=0.8;
 if(centerProps.shelterLight)centerProps.shelterLight.intensity=16;
 addTween(1.2,function(k){ centerProps.dust.material.opacity=k*0.55;},null);
 /* panic: grandma reaches for cabinet, xiaoyu runs for the door */
 grandma.userData.armR.rotation.x=-1.5;
 movePerson(xiaoyu,CENTER.x+6.8,CENTER.z+5.6,2.6,function(){
 if(state.phase==='qte'&&state.l2.qteStep<2){
-xiaoyu.rotation.y=0.4;
-poseStep(xiaoyu,1,QTE_SPOTS.xiaoyu);
+xiaoyu.rotation.y=0.4; poseStand(xiaoyu,0.3);
 toast('小宇衝到門口了——震動中亂跑很危險！',2400);
 }
 });
@@ -3982,33 +4001,40 @@ state.l2.guideLock=true;
 var step=state.l2.qteStep;
 var lockMs=1700;
 if(step===0){
-/* Drop: hurry to the table and kneel down beside it, knees on the floor */
-lockMs=2150;
-$('qteHint').innerHTML='「阿嬤不要管櫃子！跟我<b>趴下</b>——降低重心，雙腳跪在桌邊地上！」';
-movePerson(player,QTE_SPOTS.player.x,QTE_SPOTS.player.dropZ,0.9,function(){
-player.rotation.y=QTE_SPOTS.player.ry; poseStep(player,0,QTE_SPOTS.player);
+/* Drop: hurry to the table edge, then slide under it into the dog pose:
+   knees on the floor, elbows down, whole body beneath the tabletop */
+lockMs=2400;
+$('qteHint').innerHTML='「阿嬤不要管櫃子！跟我<b>趴下</b>——像小狗一樣，膝蓋跪地、手肘撐地，鑽到桌子下面！」';
+movePerson(player,QTE_SPOTS.player.x,CENTER.z+0.85,0.85,function(){
+player.rotation.y=QTE_SPOTS.player.ry;
+slideUnder(player,{x:QTE_SPOTS.player.x,z:QTE_SPOTS.player.dropZ,ry:QTE_SPOTS.player.ry},0.75);
+poseStep(player,0,QTE_SPOTS.player,0.75);
 });
-movePerson(grandma,QTE_SPOTS.grandma.x,QTE_SPOTS.grandma.dropZ,1.35,function(){
-grandma.rotation.y=QTE_SPOTS.grandma.ry; poseStep(grandma,0,QTE_SPOTS.grandma);
+movePerson(grandma,QTE_SPOTS.grandma.x,CENTER.z+0.85,1.3,function(){
+grandma.rotation.y=QTE_SPOTS.grandma.ry;
+slideUnder(grandma,{x:QTE_SPOTS.grandma.x,z:QTE_SPOTS.grandma.dropZ,ry:QTE_SPOTS.grandma.ry},0.8);
+poseStep(grandma,0,QTE_SPOTS.grandma,0.8);
 });
 }else if(step===1){
-/* Cover: slide under the table, one hand on top of the head */
-lockMs=2650;
-$('qteHint').innerHTML='「小宇震動沒停不能跑出門！屋瓦會掉下來——快鑽進桌下，一手放頭上<b>掩護</b>！」';
+/* Cover: settle fully under the table, one hand on top of the head */
+lockMs=2900;
+$('qteHint').innerHTML='「小宇震動沒停不能跑出門！屋瓦會掉下來——快鑽到桌子下面，一手放頭上<b>掩護</b>！」';
 setTimeout(function(){
-slideUnder(player,QTE_SPOTS.player,0.95); poseStep(player,1,QTE_SPOTS.player,0.7);
-slideUnder(grandma,QTE_SPOTS.grandma,0.95); poseStep(grandma,1,QTE_SPOTS.grandma,0.7);
+slideUnder(player,QTE_SPOTS.player,0.8); poseStep(player,1,QTE_SPOTS.player,0.7);
+slideUnder(grandma,QTE_SPOTS.grandma,0.8); poseStep(grandma,1,QTE_SPOTS.grandma,0.7);
 },200);
-movePerson(xiaoyu,QTE_SPOTS.xiaoyu.x,QTE_SPOTS.xiaoyu.dropZ,1.15,function(){
-xiaoyu.rotation.y=QTE_SPOTS.xiaoyu.ry; poseStep(xiaoyu,0,QTE_SPOTS.xiaoyu,0.45);
+movePerson(xiaoyu,QTE_SPOTS.xiaoyu.x,CENTER.z+0.85,1.1,function(){
+xiaoyu.rotation.y=QTE_SPOTS.xiaoyu.ry;
+slideUnder(xiaoyu,{x:QTE_SPOTS.xiaoyu.x,z:QTE_SPOTS.xiaoyu.dropZ,ry:QTE_SPOTS.xiaoyu.ry},0.7);
+poseStep(xiaoyu,0,QTE_SPOTS.xiaoyu,0.7);
 setTimeout(function(){
 if(state.phase!=='qte')return;
-slideUnder(xiaoyu,QTE_SPOTS.xiaoyu,0.9); poseStep(xiaoyu,1,QTE_SPOTS.xiaoyu,0.65);
-},520);
+slideUnder(xiaoyu,QTE_SPOTS.xiaoyu,0.75); poseStep(xiaoyu,1,QTE_SPOTS.xiaoyu,0.65);
+},780);
 });
 }else{
-/* Hold On: keep the hand on the head, grip the table leg with the other */
-$('qteHint').innerHTML='「大家<b>穩住</b>！一手護頭、另一手捉住桌腳，等震動過去！」';
+/* Hold On: keep the hand on the head, grip the table leg low with the other */
+$('qteHint').innerHTML='「大家<b>穩住</b>！一手護頭、另一手抓緊桌腳，膝蓋跪地、身體趴低，等震動過去！」';
 poseStep(player,2,QTE_SPOTS.player,0.6);
 poseStep(grandma,2,QTE_SPOTS.grandma,0.6);
 poseStep(xiaoyu,2,QTE_SPOTS.xiaoyu,0.6);
@@ -4031,7 +4057,7 @@ state.l2.qteStep=0; state.l2.qteTime=8; state.l2.guideLock=false;
 movePerson(player,CENTER.x-3.2,CENTER.z+2.9,0.9,null);
 movePerson(grandma,CENTER.x-5.7,CENTER.z-3.3,1.1,null);
 movePerson(xiaoyu,CENTER.x+6.8,CENTER.z+5.6,1.1,function(){
-xiaoyu.rotation.y=0.4; poseStep(xiaoyu,1,QTE_SPOTS.xiaoyu);
+xiaoyu.rotation.y=0.4; poseStand(xiaoyu,0.3);
 });
 resetQteButtons();
 $('qteHint').innerHTML='來不及了，震動更強了！冷靜，重新依序：<b>趴下 → 掩護 → 穩住</b>！';
@@ -4043,18 +4069,19 @@ state.l2.qteElapsed=(performance.now()-state.l2.qteStart)/1000;
 $('qteHint').innerHTML='<b>黃金保命法則達成！</b>穩住，震動快停了……';
 AudioSys.chime();
 setTimeout(function(){
-/* bookshelf topples away from the corner, revealing wangbo */
+/* bookshelf topples forward and lands across Uncle Wang's legs,
+   pinning him under it: torso and head out, legs trapped beneath */
 AudioSys.thunder(); shake=0.8;
 centerProps.fallenBooks.visible=true;
 wangbo.visible=true;
 addTween(0.95,function(k){
-centerProps.shelfPivot.rotation.x=k*1.3;
+centerProps.shelfPivot.rotation.x=k*1.45;
 },function(){
 addTween(0.5,function(k){
-centerProps.shelfPivot.rotation.x=1.3-Math.sin(k*Math.PI)*0.05;
+centerProps.shelfPivot.rotation.x=1.45-Math.sin(k*Math.PI)*0.04;
 },null);
 });
-toast('書櫃倒了！角落好像有人……',3000);
+toast('書櫃倒了！王伯伯被壓在書櫃下面！',3200);
 },1400);
 setTimeout(function(){
 state.quaking=false; AudioSys.rumble(false); hideBanner();
@@ -4068,9 +4095,9 @@ movePerson(xiaoyu,CENTER.x+2.2,CENTER.z+1.8,0.9,null);
 showDialogue([
 {who:'陳阿嬤',text:'哎唷……好險躲在桌子下，不然玻璃櫃倒下來就糟了。'},
 {who:'小宇',text:'我剛剛差點衝出去，幸好你拉住我。外面屋瓦真的掉了一地！'},
-{who:'小小巡守員',text:'記住：地震時<b>趴下</b>跪進桌下、<b>掩護</b>一手護頭、<b>穩住</b>另一手捉桌腳，震動停了再移動。'}
+{who:'小小巡守員',text:'記住：地震時<b>趴下</b>要像小狗一樣——膝蓋跪地、手肘撐地，整個身體躲在桌子下面，不要蹲著；<b>掩護</b>一手護頭，<b>穩住</b>另一手抓緊桌腳，震動停了再移動。'}
 ],function(){
-showCard('黃金保命法則','強震發生時切勿驚慌衝出屋外——掉落的<b>屋瓦、磚牆、招牌</b>最傷人。立刻<b>趴下（Drop）</b>：降低重心、雙腳跪在桌邊地上；<b>掩護（Cover）</b>：鑽入桌下，一隻手放在頭上護住頭頸；<b>穩住（Hold on）</b>：在桌下用另一隻手捉住桌腳，直到震動停止。',
+showCard('黃金保命法則','強震發生時切勿驚慌衝出屋外——掉落的<b>屋瓦、磚牆、招牌</b>最傷人。立刻<b>趴下（Drop）</b>：像小狗一樣趴低，膝蓋跪地、手肘撐地，鑽到堅固的桌子下面，不要蹲著；<b>掩護（Cover）</b>：整個身體都在桌子下面，一隻手放在頭上護住頭頸；<b>穩住（Hold on）</b>：一手護頭、另一手抓緊桌腳，直到震動停止。',
 function(){ rescueIntro();});
 });
 },3400);
@@ -4082,8 +4109,9 @@ AudioSys.siren();
 setTimeout(hideBanner,5200);
 showDialogue([
 {who:'瓊林風獅爺',text:'巡守員！強震引發警報，隨時可能有<b>強烈餘震</b>，老舊紅磚牆已經鬆動。快帶大家前往<b>地下民防坑道</b>避難！'},
-{who:'微弱呼救聲',text:'咳咳……有人在嗎？我的腳被倒下的書櫃卡住了……'},
-{who:'小小巡守員',text:'是王伯伯！小宇，我們先救人：先用<b>哨子</b>確認位置，再找<b>長木棍</b>用槓桿撬起書櫃！'}
+{who:'微弱呼救聲',text:'咳咳……有人在嗎？書櫃倒下來壓住我的腳，我被壓在櫃子下面，動不了……'},
+{who:'小小巡守員',text:'是王伯伯被書櫃壓住了！先確認現場安全、王伯伯能回應。我們用槓桿慢慢抬；如果抬不動、書櫃不穩或傷勢嚴重，<b>不要硬搬，立刻打 119</b>，請消防救護人員來幫忙！'},
+{who:'小小巡守員',text:'小宇，我們先救人：先用<b>哨子</b>確認位置，再找<b>長木棍</b>用槓桿撬起書櫃！'}
 ],function(){
 state.phase='roam';
 setTasks(['whistle','stick','lever'],'救援王伯伯');
@@ -4099,11 +4127,11 @@ busyPhase();
 var hasWhistle=!!state.backpack.whistle;
 var lines=hasWhistle?[
 {who:'小小巡守員',text:'我用避難包裡的<b>哨子</b>吹三短音——嗶、嗶、嗶！王伯伯，聽到請回應！'},
-{who:'王伯伯',text:'聽到了！我在書櫃後面的角落，腳被壓住動不了……'}
+{who:'王伯伯',text:'聽到了！我被倒下的書櫃壓住腳，整個人卡在櫃子下面動不了……'}
 ]:[
 {who:'小宇',text:'你的避難包沒帶哨子？用我的！受困求救要吹<b>三短音</b>，省力又穿透。'},
 {who:'小小巡守員',text:'嗶、嗶、嗶！王伯伯，聽到請回應！'},
-{who:'王伯伯',text:'聽到了！我在書櫃後面的角落，腳被壓住動不了……'}
+{who:'王伯伯',text:'聽到了！我被倒下的書櫃壓住腳，整個人卡在櫃子下面動不了……'}
 ];
 showDialogue(lines,function(){
 AudioSys.whistle();
@@ -4116,12 +4144,11 @@ addTween(1.4,function(k){
 ring.scale.setScalar(1+k*7);
 ring.material.opacity=0.95*(1-k);
 },function(){ scene.remove(ring);});
-facePerson(wangbo,player.position.x,player.position.z);
-wangbo.userData.armR.rotation.x=-2.4;
-setTimeout(function(){ wangbo.userData.armR.rotation.x=0;},1600);
+wangbo.userData.armR.rotation.x=-2.6;
+setTimeout(function(){ wangbo.userData.armR.rotation.x=POSE_TRAPPED.armRX;},1600);
 completeL2('whistle'); AudioSys.chime();
 state.phase='roam'; refreshTasks();
-toast('定位成功！王伯伯在書櫃後方。去拿長木棍吧',3400);
+toast('定位成功！王伯伯被書櫃壓住腳。去拿長木棍吧',3400);
 if(!state.tasks.stick)
 state.autoWalk={x:OBJECTIVES.stick.x,z:OBJECTIVES.stick.z,id:'stick'};
 });
@@ -4178,7 +4205,7 @@ state.l2.leverHits++;
 AudioSys.creak();
 $('leverCount').textContent='撬起進度 '+state.l2.leverHits+' / 3';
 var from=centerProps.shelfPivot.rotation.x;
-var to=1.3-state.l2.leverHits*0.36;
+var to=1.45-state.l2.leverHits*0.38;
 addTween(0.7,function(k){ centerProps.shelfPivot.rotation.x=from+(to-from)*k;},null);
 player.userData.armR.rotation.x=-1.4;
 setTimeout(function(){ player.userData.armR.rotation.x=0;},500);
@@ -4190,7 +4217,7 @@ randomLeverZone();
 }
 }else{
 AudioSys.bad(); shake=Math.max(shake,0.2);
-toast('手滑了！等指針進綠色區再撬',2000);
+toast('手滑了！不要硬撬，等指針進綠色區再撬',2200);
 }
 }
 $('leverBtn').addEventListener('click',function(){ AudioSys.init(); pressLever();});
@@ -4199,8 +4226,9 @@ $('leverGame').classList.add('hidden');
 state.phase='busy';
 completeL2('lever'); AudioSys.chime();
 centerProps.carriedStick.visible=false;
-movePerson(wangbo,CENTER.x+5.4,CENTER.z-1.2,1.3,function(){
-wangbo.scale.y=1; armsReset(wangbo);
+movePerson(wangbo,CENTER.x+5.4,CENTER.z-1.2,1.4,function(){
+armsReset(wangbo);
+if(wangbo.userData.cane)wangbo.userData.cane.visible=true;
 facePerson(wangbo,player.position.x,player.position.z);
 });
 movePerson(xiaoyu,CENTER.x+3.6,CENTER.z+0.4,1.0,null);
@@ -4804,7 +4832,7 @@ return '<div class="codex-item"><div class="face">獅</div>'+
 var skills=[
 '緊急避難包整備：3 天維生、輕便免加熱',
 '防颱整備：清排水溝、米字膠帶、收盆栽，停電用手電筒不用明火',
-'強震保命：趴下跪在桌邊、掩護鑽入桌下一手護頭、穩住另一手捉桌腳',
+'強震保命：趴下像小狗一樣膝蓋跪地、手肘撐地躲在桌下，掩護一手護頭、穩住另一手抓桌腳；無法安全救援時不要硬搬，立刻打 119',
 '救援與撤離：哨子三短音、槓桿原理、空曠路線與綠色指標',
 '災後巡檢：查裂縫、關瓦斯、巡倒清刷、通報斷枝與垂落電線'
 ];
@@ -5385,7 +5413,7 @@ $('titleCard').classList.add('hidden'); $('dialogue').classList.add('hidden');
 $('hud').classList.remove('hidden'); $('tasks').classList.remove('hidden');
 hideBanner();
 if(centerProps.shelterLight)centerProps.shelterLight.intensity=16;
-camYaw=0.3; camPitch=0.16; camDist=9.6; state.camLookY=0.95;
+camYaw=0.55; camPitch=0.22; camDist=9.2; state.camLookY=0.8;
 [[grandma,QTE_SPOTS.grandma],[player,QTE_SPOTS.player],[xiaoyu,QTE_SPOTS.xiaoyu]].forEach(function(pair){
 var pp=pair[0],spot=pair[1];
 pp.visible=true;
@@ -5401,7 +5429,23 @@ snapCamera();
 window.__fengGame={state:state,startLevel2:startLevel2,startLevel3:startLevel3,pressQte:pressQte,
 getCamDist:function(){return camDist;},fitRenderer:fitRenderer,
 pressLever:pressLever,pressInspect:pressInspect,interact:interact,OBJECTIVES:OBJECTIVES,player:player,
-poseQteDemo:poseQteDemo,settlement3:settlement3};
+poseQteDemo:poseQteDemo,settlement3:settlement3,wangbo:wangbo,
+trappedDemo:function(){
+state.level=2; state.phase='roam'; state.l2.stage='rescue';
+setEnvironment('center');
+$('titleCard').classList.add('hidden'); $('dialogue').classList.add('hidden');
+$('hud').classList.remove('hidden'); $('tasks').classList.remove('hidden');
+hideBanner();
+centerProps.shelfPivot.rotation.set(1.45,0,0);
+centerProps.fallenBooks.visible=true;
+wangbo.visible=true;
+wangbo.position.set(CENTER.x+7.4,0,CENTER.z-3.15); wangbo.rotation.set(0,0,0);
+applyPose(wangbo,POSE_TRAPPED); wangbo.userData.poseActive=true;
+if(wangbo.userData.cane)wangbo.userData.cane.visible=false;
+player.position.set(CENTER.x+4.6,0,CENTER.z-0.6); player.rotation.y=0.9;
+camYaw=0.45; camPitch=0.3; camDist=9; state.camLookY=0.9;
+snapCamera();
+}};
 animate();
 })();
 </script>
