@@ -837,13 +837,13 @@ var I18N_DICT = {
 "：像小狗一樣趴低，膝蓋跪地、手肘撐地，鑽到堅固的桌子下面，不要蹲著；": ": get down low like a dog — knees on the floor, elbows down — under a sturdy table, not squatting; ",
 "：整個身體都在桌子下面，一隻手放在頭上護住頭頸；": ": your whole body under the table, one hand on your head to protect your head and neck; ",
 "：一手護頭、另一手抓緊桌腳，直到震動停止。": ": one hand on your head, the other gripping the table leg, until the shaking stops.",
-"咳咳……有人在嗎？書櫃倒下來壓住我的腳，我被壓在櫃子下面，動不了……": "Cough, cough... is anyone there? The bookshelf fell on my leg — I'm pinned under it and can't move...",
+"咳咳……有人在嗎？書櫃倒下來壓住我的腳，我趴在地上，上半身在櫃子外面，腳抽不出來……": "Cough, cough... is anyone there? The bookshelf fell on my legs — I'm lying on the floor with my upper body outside it, but my legs are pinned and I can't pull them out...",
 "是王伯伯被書櫃壓住了！先確認現場安全、王伯伯能回應。我們用槓桿慢慢抬；如果抬不動、書櫃不穩或傷勢嚴重，": "Uncle Wang is pinned under the bookshelf! First make sure the scene is safe and he can answer. We'll lift slowly with a lever; if it won't budge, the shelf is unstable, or he's badly hurt, ",
 "不要硬搬，立刻打 119": "don't force it — call 119 right away",
 "，請消防救護人員來幫忙！": " and let firefighters and paramedics help!",
 "小宇，我們先救人：先用": "Xiaoyu, let's rescue him first: use the ",
-"聽到了！我被倒下的書櫃壓住腳，整個人卡在櫃子下面動不了……": "I hear you! The fallen bookshelf is on my leg — I'm trapped under it and can't move...",
-"定位成功！王伯伯被書櫃壓住腳。去拿長木棍吧": "Located him! Uncle Wang's leg is pinned under the bookshelf. Go get the long wooden stick.",
+"聽到了！我被倒下的書櫃壓住腳，上半身在櫃子外面，腳動不了……": "I hear you! The fallen bookshelf is on my legs — my upper body is outside it, but my legs can't move...",
+"定位成功！王伯伯上半身在櫃子外、腳被書櫃壓住。去拿長木棍吧": "Located him! Uncle Wang's upper body is outside the shelf but his legs are pinned under it. Go get the long wooden stick.",
 "手滑了！不要硬撬，等指針進綠色區再撬": "Your hand slipped! Don't force it — wait until the needle is in the green zone, then pry.",
 "警語：無法安全救援時不要硬搬，立刻打 119，請消防救護人員來幫忙！": "Warning: if you cannot rescue safely, don't force it — call 119 right away and let firefighters and paramedics help!",
 "地震警戒": "Earthquake Alert",
@@ -903,7 +903,7 @@ var I18N_DICT = {
 "支點": "fulcrum",
 "，用力壓另一端——這就是": ", then push down hard on the other end — that's the ",
 "槓桿原理": "lever principle",
-"好，我來撬，你扶著王伯伯的腳，書櫃一抬起來就把他拉出來！": "Okay, I'll lift. You support Uncle Wang's leg, and as soon as the shelf rises, pull him out!",
+"好，我來撬，你扶著王伯伯，書櫃一抬起來就把他拉出來！": "Okay, I'll lift. You support Uncle Wang, and as soon as the shelf rises, pull him out!",
 "先吹哨子確認王伯伯的位置喔": "Blow the whistle first to confirm where Uncle Wang is.",
 "先吹哨子定位，確認王伯伯在哪裡": "Blow the whistle first to locate Uncle Wang.",
 "需要長木棍當槓桿！去門邊拿": "You need the long stick as a lever! Get it by the door.",
@@ -2368,9 +2368,16 @@ function freezeStatic(group,except){
     transparent:true,opacity:0,color:0xd8cbb2,depthWrite:false}));
   dust.renderOrder=6; scene.add(dust);
   centerProps.dust=dust;
-  /* carried stick (attached to player, hidden until picked up) */
-  var carried=cyl(0.055,0.07,3.2,0xa8763a,0.62,1.35,0.25,player,8);
-  carried.rotation.z=0.5; carried.rotation.x=0.25; carried.visible=false;
+  /* carried stick: grip group sits exactly on the right hand ball
+     (foreR local 0,-0.34,0) and the shaft passes through the hand,
+     angled up-right-forward away from the cap — held in the hand,
+     never stuck through the hat. Hidden until picked up. */
+  var stickGrip=new THREE.Group();
+  stickGrip.position.set(0,-0.34,0.02);
+  stickGrip.rotation.set(0.38,0,-0.52);
+  player.userData.foreR.add(stickGrip);
+  var carried=cyl(0.055,0.07,3.2,0xa8763a,0,0.95,0,stickGrip,8);
+  carried.visible=false;
   centerProps.carriedStick=carried;
   freezeStatic(g,[centerProps.shelfPivot,centerProps.lampPivot,centerProps.table,centerProps.cabinet,centerProps.fallenBooks]);
 })();
@@ -3697,10 +3704,15 @@ var POSE_STAND={bodyY:0.78,bodyZ:0,bodyX:0,hipX:0.17,hipY:0.78,hipZ:0,legX:0,shi
 armLX:0,armLZ:0,foreLX:0,foreLZ:0,armRX:0,armRZ:0,foreRX:0,foreRZ:0};
 var POSE_KNEEL={bodyY:0.26,bodyZ:-0.32,bodyX:1.45,hipX:0.24,hipY:0.3,hipZ:-0.4,legX:-1.0,shinX:2.52,shoeX:-0.9,scaleF:0.92,
 armLX:-1.63,armLZ:-0.22,foreLX:-1.27,foreLZ:0.1,armRX:-1.63,armRZ:0.22,foreRX:-1.27,foreRZ:-0.1};
-/* Uncle Wang pinned by the fallen bookshelf: sitting on the floor facing
-   out, legs stretched forward under the shelf, torso/head above it. */
-var POSE_TRAPPED={bodyY:0.34,bodyZ:-0.15,bodyX:-0.18,hipX:0.2,hipY:0.3,hipZ:0.05,legX:-1.35,shinX:0.12,shoeX:0.4,scaleF:1,
-armLX:0.5,armLZ:-0.55,foreLX:-0.25,foreLZ:0,armRX:-0.7,armRZ:0.5,foreRX:-0.5,foreRZ:0};
+/* Uncle Wang pinned by the fallen bookshelf: PRONE on the floor with
+   his UPPER BODY OUTSIDE the shelf toward the player and his LEGS
+   under it (group rotation.y=0: head/torso extend +z out from under
+   the shelf, legs extend -z beneath it). The shelf is a separate
+   object leaning diagonally (rotation.x=1.45) and resting ON his
+   thighs -- body volume intact, not flattened or merged into it.
+   bodyX~1.42 lays the torso horizontal; legX~1.42 lays legs flat. */
+var POSE_TRAPPED={bodyY:0.3,bodyZ:0.12,bodyX:1.42,hipX:0.2,hipY:0.3,hipZ:-0.02,legX:1.42,shinX:-0.18,shoeX:0.9,scaleF:1,
+armLX:-1.35,armLZ:-0.55,foreLX:-0.2,foreLZ:0,armRX:-1.35,armRZ:0.55,foreRX:-0.2,foreRZ:0};
 function poseChannels(p){
 var u=p.userData;
 return {bodyY:u.body.position.y,bodyZ:u.body.position.z,bodyX:u.body.rotation.x,
@@ -3905,7 +3917,7 @@ grandma.position.set(CENTER.x-5.7,0,CENTER.z-3.3); grandma.rotation.y=-0.7;
 xiaoyu.visible=true;
 xiaoyu.position.set(CENTER.x+4.7,0,CENTER.z+3.7); xiaoyu.rotation.y=Math.PI+0.4;
 wangbo.visible=false;
-wangbo.position.set(CENTER.x+7.4,0,CENTER.z-3.15); wangbo.rotation.set(0,0,0);
+wangbo.position.set(CENTER.x+7.4,0,CENTER.z-0.5); wangbo.rotation.set(0,0,0); /* upper body out (+z), legs under shelf (-z) */
 applyPose(wangbo,POSE_TRAPPED);
 wangbo.userData.poseActive=true; wangbo.userData.poseStep=-1;
 if(wangbo.userData.cane)wangbo.userData.cane.visible=false;
@@ -4073,8 +4085,10 @@ state.l2.qteElapsed=(performance.now()-state.l2.qteStart)/1000;
 $('qteHint').innerHTML='<b>黃金保命法則達成！</b>穩住，震動快停了……';
 AudioSys.chime();
 setTimeout(function(){
-/* bookshelf topples forward and lands across Uncle Wang's legs,
-   pinning him under it: torso and head out, legs trapped beneath */
+/* bookshelf topples forward and leans diagonally across Uncle Wang's
+   legs: he lies prone, upper body outside the shelf toward the
+   player, legs pinned beneath it -- two separate objects, the shelf
+   resting on his thighs, body not flattened */
 AudioSys.thunder(); shake=0.8;
 centerProps.fallenBooks.visible=true;
 wangbo.visible=true;
@@ -4113,7 +4127,7 @@ AudioSys.siren();
 setTimeout(hideBanner,5200);
 showDialogue([
 {who:'瓊林風獅爺',text:'巡守員！強震引發警報，隨時可能有<b>強烈餘震</b>，老舊紅磚牆已經鬆動。快帶大家前往<b>地下民防坑道</b>避難！'},
-{who:'微弱呼救聲',text:'咳咳……有人在嗎？書櫃倒下來壓住我的腳，我被壓在櫃子下面，動不了……'},
+{who:'微弱呼救聲',text:'咳咳……有人在嗎？書櫃倒下來壓住我的腳，我趴在地上，上半身在櫃子外面，腳抽不出來……'},
 {who:'小小巡守員',text:'是王伯伯被書櫃壓住了！先確認現場安全、王伯伯能回應。我們用槓桿慢慢抬；如果抬不動、書櫃不穩或傷勢嚴重，<b>不要硬搬，立刻打 119</b>，請消防救護人員來幫忙！'},
 {who:'小小巡守員',text:'小宇，我們先救人：先用<b>哨子</b>確認位置，再找<b>長木棍</b>用槓桿撬起書櫃！'}
 ],function(){
@@ -4131,11 +4145,11 @@ busyPhase();
 var hasWhistle=!!state.backpack.whistle;
 var lines=hasWhistle?[
 {who:'小小巡守員',text:'我用避難包裡的<b>哨子</b>吹三短音——嗶、嗶、嗶！王伯伯，聽到請回應！'},
-{who:'王伯伯',text:'聽到了！我被倒下的書櫃壓住腳，整個人卡在櫃子下面動不了……'}
+{who:'王伯伯',text:'聽到了！我被倒下的書櫃壓住腳，上半身在櫃子外面，腳動不了……'}
 ]:[
 {who:'小宇',text:'你的避難包沒帶哨子？用我的！受困求救要吹<b>三短音</b>，省力又穿透。'},
 {who:'小小巡守員',text:'嗶、嗶、嗶！王伯伯，聽到請回應！'},
-{who:'王伯伯',text:'聽到了！我被倒下的書櫃壓住腳，整個人卡在櫃子下面動不了……'}
+{who:'王伯伯',text:'聽到了！我被倒下的書櫃壓住腳，上半身在櫃子外面，腳動不了……'}
 ];
 showDialogue(lines,function(){
 AudioSys.whistle();
@@ -4148,11 +4162,11 @@ addTween(1.4,function(k){
 ring.scale.setScalar(1+k*7);
 ring.material.opacity=0.95*(1-k);
 },function(){ scene.remove(ring);});
-wangbo.userData.armR.rotation.x=-2.6;
+wangbo.userData.armR.rotation.x=-2.5; /* upper body is outside: he raises an arm and waves */
 setTimeout(function(){ wangbo.userData.armR.rotation.x=POSE_TRAPPED.armRX;},1600);
 completeL2('whistle'); AudioSys.chime();
 state.phase='roam'; refreshTasks();
-toast('定位成功！王伯伯被書櫃壓住腳。去拿長木棍吧',3400);
+toast('定位成功！王伯伯上半身在櫃子外、腳被書櫃壓住。去拿長木棍吧',3400);
 if(!state.tasks.stick)
 state.autoWalk={x:OBJECTIVES.stick.x,z:OBJECTIVES.stick.z,id:'stick'};
 });
@@ -4169,7 +4183,7 @@ centerProps.carriedStick.visible=true;
 completeL2('stick'); AudioSys.chime();
 showDialogue([
 {who:'小宇',text:'長木棍找到了！把小石頭墊在書櫃邊當<b>支點</b>，用力壓另一端——這就是<b>槓桿原理</b>！'},
-{who:'小小巡守員',text:'好，我來撬，你扶著王伯伯的腳，書櫃一抬起來就把他拉出來！'}
+{who:'小小巡守員',text:'好，我來撬，你扶著王伯伯，書櫃一抬起來就把他拉出來！'}
 ],function(){
 state.phase='roam'; refreshTasks();
 if(state.tasks.whistle)
@@ -4230,7 +4244,7 @@ $('leverGame').classList.add('hidden');
 state.phase='busy';
 completeL2('lever'); AudioSys.chime();
 centerProps.carriedStick.visible=false;
-movePerson(wangbo,CENTER.x+5.4,CENTER.z-1.2,1.4,function(){
+movePerson(wangbo,CENTER.x+5.2,CENTER.z+0.6,1.4,function(){
 armsReset(wangbo);
 if(wangbo.userData.cane)wangbo.userData.cane.visible=true;
 facePerson(wangbo,player.position.x,player.position.z);
@@ -5444,10 +5458,11 @@ hideBanner();
 centerProps.shelfPivot.rotation.set(1.45,0,0);
 centerProps.fallenBooks.visible=true;
 wangbo.visible=true;
-wangbo.position.set(CENTER.x+7.4,0,CENTER.z-3.15); wangbo.rotation.set(0,0,0);
+wangbo.position.set(CENTER.x+7.4,0,CENTER.z-0.5); wangbo.rotation.set(0,0,0); /* upper body out (+z), legs under shelf (-z) */
 applyPose(wangbo,POSE_TRAPPED); wangbo.userData.poseActive=true;
 if(wangbo.userData.cane)wangbo.userData.cane.visible=false;
 player.position.set(CENTER.x+4.6,0,CENTER.z-0.6); player.rotation.y=0.9;
+centerProps.stick.visible=false; centerProps.carriedStick.visible=true; /* demo: stick in hand */
 camYaw=0.45; camPitch=0.3; camDist=9; state.camLookY=0.9;
 snapCamera();
 }};
