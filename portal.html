@@ -62,6 +62,34 @@ video{display:block;margin:0 auto;width:min(400px,100%);aspect-ratio:9/16;border
     <p class="sub">先看片頭影片，再出發守護村莊！</p>
     <video id="intro" src="intro.mp4" poster="intro-poster.jpg" controls playsinline preload="metadata"></video>
     <p class="credit">製作人：薛奕龍</p>
+<div data-visitor-counter="wind-lion-portal" style="font-size:14px;color:#eaf6ff;text-align:center;margin-top:14px;text-shadow:0 1px 6px rgba(0,0,0,.6)">瀏覽人數：<span data-visitor-count>…</span></div>
+<script>
+(function(){
+  var el=document.querySelector('[data-visitor-counter="wind-lion-portal"] [data-visitor-count]');
+  if(!el)return;
+  var counted=false;
+  try{counted=sessionStorage.getItem('vc-wind-lion-portal')==='1';}catch(e){}
+  var mode=counted?'get':'hit';
+  function show(v){el.textContent=Number(v).toLocaleString('zh-TW');try{sessionStorage.setItem('vc-wind-lion-portal','1');}catch(e){}}
+  function fail(){var box=el.closest('[data-visitor-counter]');if(box)box.style.display='none';}
+  function getJson(url){
+    var ctrl=('AbortController' in window)?new AbortController():null;
+    var timer=ctrl?setTimeout(function(){ctrl.abort();},6000):null;
+    return fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(r){
+      if(timer)clearTimeout(timer);
+      if(!r.ok)throw new Error(r.status);
+      return r.json();
+    });
+  }
+  getJson('https://abacus.jasoncameron.dev/'+mode+'/sapspopo-cloud.github.io/wind-lion-portal')
+    .then(function(d){if(d&&d.value!=null)show(d.value);else throw new Error('no value');})
+    .catch(function(){
+      getJson('https://countapi.mileshilliard.com/api/v1/'+mode+'/sapspopo-cloud-wind-lion-portal')
+        .then(function(d){if(d&&d.value!=null)show(d.value);else fail();})
+        .catch(fail);
+    });
+})();
+</script>
   </main>
 </div>
 </body>
